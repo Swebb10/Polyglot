@@ -14,9 +14,11 @@ export function waitForVoice(
   synth: SpeechSynthesis,
   locale: string,
   signal: AbortSignal,
+  localOnly = false,
 ): Promise<SpeechSynthesisVoice | null> {
   if (signal.aborted) return Promise.resolve(null)
-  const existing = selectVoice(synth.getVoices(), locale)
+  const voices = () => synth.getVoices().filter((voice) => !localOnly || voice.localService)
+  const existing = selectVoice(voices(), locale)
   if (existing) return Promise.resolve(existing)
   return new Promise((resolve) => {
     let timer: ReturnType<typeof setTimeout>
@@ -27,13 +29,13 @@ export function waitForVoice(
       resolve(voice)
     }
     const changed = () => {
-      const voice = selectVoice(synth.getVoices(), locale)
+      const voice = selectVoice(voices(), locale)
       if (voice) finish(voice)
     }
     const aborted = () => finish(null)
     synth.addEventListener('voiceschanged', changed)
     signal.addEventListener('abort', aborted, { once: true })
-    timer = setTimeout(() => finish(selectVoice(synth.getVoices(), locale)), 2000)
+    timer = setTimeout(() => finish(selectVoice(voices(), locale)), 2000)
     changed()
   })
 }

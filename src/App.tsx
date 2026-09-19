@@ -3,6 +3,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  MessagesSquare,
+  Headphones,
+  Mic,
+  UserRound,
   ChartNoAxesCombined,
   Check,
   ChevronRight,
@@ -26,6 +30,12 @@ import { languages } from './data'
 import { waitForVoice } from './speech'
 import { VoiceHelp } from './VoiceHelp'
 import { LearningSettings, DeletePhraseDialog } from './LearningSettings'
+import { Dialogues } from './Dialogues'
+import { Listening } from './Listening'
+import { Pronunciation } from './Pronunciation'
+import { Personal } from './Personal'
+import { SkillProgress } from './SkillProgress'
+import { Tutor } from './Tutor'
 import {
   answer,
   archivePhrase,
@@ -49,12 +59,26 @@ import {
 } from './engine'
 import './App.css'
 
-type View = 'today' | 'library' | 'progress' | 'study'
+type View =
+  | 'today'
+  | 'library'
+  | 'progress'
+  | 'study'
+  | 'dialogues'
+  | 'listening'
+  | 'pronunciation'
+  | 'personal'
+  | 'tutor'
 const titles = {
   today: 'Tu espacio para aprender',
   library: 'Tu biblioteca de frases',
   progress: 'Cada día cuenta',
   study: 'Un paso más, una frase más',
+  dialogues: 'Aprende con diálogos',
+  listening: 'Entrena tu oído',
+  pronunciation: 'Dale voz a lo que aprendes',
+  personal: 'Habla de tu vida',
+  tutor: 'Conversa con tu Tutor IA',
 }
 function readInitial() {
   try {
@@ -74,6 +98,7 @@ export default function App() {
   const [error, setError] = useState(loadResult.error)
   const [recoveryRequired, setRecoveryRequired] = useState(!!loadResult.error)
   const [view, setView] = useState<View>('today')
+  const [personalPhrase, setPersonalPhrase] = useState<Phrase | null>(null)
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [modal, setModal] = useState(false)
@@ -272,6 +297,11 @@ export default function App() {
   const nav = [
     { id: 'today', title: 'Hoy', Icon: House },
     { id: 'library', title: 'Biblioteca', Icon: BookOpen },
+    { id: 'dialogues', title: 'Diálogos', Icon: MessagesSquare },
+    { id: 'listening', title: 'Escucha', Icon: Headphones },
+    { id: 'pronunciation', title: 'Pronunciación', Icon: Mic },
+    { id: 'personal', title: 'Mi vida', Icon: UserRound },
+    { id: 'tutor', title: 'Tutor IA', Icon: Sparkles },
     { id: 'progress', title: 'Mi progreso', Icon: ChartNoAxesCombined },
   ] as const
   return (
@@ -393,28 +423,75 @@ export default function App() {
                     ? 'Frases que conectan el idioma con tu vida.'
                     : view === 'progress'
                       ? 'Tu constancia, en perspectiva.'
-                      : 'Intenta recordar antes de descubrir la respuesta.'}
+                      : view === 'dialogues'
+                        ? 'Comprende, traduce y reconstruye con tus propias palabras.'
+                        : view === 'listening'
+                          ? 'Escucha, encuentra las pistas y comprueba lo que entendiste.'
+                          : view === 'pronunciation'
+                            ? 'Escucha el modelo, grábate y compara tus intentos.'
+                            : view === 'personal'
+                              ? 'Usa las estructuras para expresar tus propias ideas.'
+                              : view === 'tutor'
+                                ? 'Texto y voz por turnos, con IA en tu dispositivo.'
+                                : 'Intenta recordar antes de descubrir la respuesta.'}
               </p>
             </div>
-            {view !== 'study' && (
-              <button className="secondary" onClick={() => setModal(true)}>
-                <Plus /> Añadir frase
-              </button>
-            )}
+            {view !== 'study' &&
+              view !== 'dialogues' &&
+              view !== 'listening' &&
+              view !== 'pronunciation' &&
+              view !== 'personal' &&
+              view !== 'tutor' && (
+                <button className="secondary" onClick={() => setModal(true)}>
+                  <Plus /> Añadir frase
+                </button>
+              )}
           </div>
-          {view !== 'study' && (
-            <div className="learning-budget">
-              <span>
-                <strong>
-                  {newToday} / {newLimit}
-                </strong>{' '}
-                frases nuevas hoy · {language.name}
-              </span>
-              <button className="text-button" onClick={() => setSettingsOpen(true)}>
-                <SlidersHorizontal /> Ajustar mi ritmo
-              </button>
-            </div>
+          {view === 'dialogues' && (
+            <Dialogues
+              key={state.languageId}
+              state={state}
+              commit={commit}
+              speak={speak}
+              clock={clock}
+            />
           )}
+          {view === 'listening' && (
+            <Listening key={state.languageId} state={state} commit={commit} />
+          )}
+          {view === 'tutor' && <Tutor key={state.languageId} languageId={state.languageId} />}
+          {view === 'pronunciation' && (
+            <Pronunciation key={state.languageId} state={state} personalPhrase={personalPhrase} />
+          )}
+          {view === 'personal' && (
+            <Personal
+              key={state.languageId}
+              state={state}
+              commit={commit}
+              onRecord={(phrase) => {
+                setPersonalPhrase(phrase)
+                setView('pronunciation')
+              }}
+            />
+          )}
+          {view !== 'study' &&
+            view !== 'dialogues' &&
+            view !== 'listening' &&
+            view !== 'pronunciation' &&
+            view !== 'personal' &&
+            view !== 'tutor' && (
+              <div className="learning-budget">
+                <span>
+                  <strong>
+                    {newToday} / {newLimit}
+                  </strong>{' '}
+                  frases nuevas hoy · {language.name}
+                </span>
+                <button className="text-button" onClick={() => setSettingsOpen(true)}>
+                  <SlidersHorizontal /> Ajustar mi ritmo
+                </button>
+              </div>
+            )}
           {view === 'today' && (
             <>
               <div className="dashboard-grid">
@@ -661,6 +738,12 @@ export default function App() {
           )}
           {view === 'progress' && (
             <>
+              <SkillProgress
+                key={state.languageId}
+                state={state}
+                clock={clock}
+                navigate={setView}
+              />
               <div className="stats-row">
                 <Stat
                   label="Frases estudiadas"
@@ -677,13 +760,16 @@ export default function App() {
                 <Stat
                   label="Racha actual"
                   value={streak(state, state.languageId, now)}
-                  detail="Días consecutivos"
+                  detail="Días consecutivos con tarjetas"
                   icon={<Flame />}
                 />
               </div>
               <section className="activity-panel">
                 <h2>Tu última semana</h2>
-                <p>Cada respuesta cuenta, incluso cuando necesitas volver a intentarlo.</p>
+                <p>
+                  Respuestas de tarjetas por día. Los demás ejercicios se muestran arriba por
+                  habilidad.
+                </p>
                 <div className="week-chart">
                   {Array.from({ length: 7 }, (_, i) => {
                     const date = new Date(now)

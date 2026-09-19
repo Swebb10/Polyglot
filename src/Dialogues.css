@@ -1,0 +1,154 @@
+.dialogues {
+  color: #294638;
+}
+.dialogues p {
+  line-height: 1.7;
+}
+.dialogue-intro {
+  margin-bottom: 26px;
+  max-width: 780px;
+}
+.dialogue-intro h2 {
+  font-size: 28px;
+  margin: 10px 0;
+  letter-spacing: -0.6px;
+}
+.dialogue-muted {
+  color: #64776d;
+  font-size: 13px;
+}
+.dialogue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 18px;
+}
+.dialogue-panel {
+  background: #fff;
+  border: 1px solid #dde7df;
+  border-radius: 14px;
+  padding: 24px;
+  min-width: 0;
+}
+.dialogue-panel h2 {
+  font-size: 21px;
+  margin: 14px 0 8px;
+}
+.dialogue-status {
+  color: #17674f;
+  font-weight: 700;
+}
+.dialogue-workspace {
+  max-width: 850px;
+}
+.dialogue-workspace > .text-button {
+  margin-bottom: 20px;
+}
+.dialogue-steps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+  margin-top: 22px;
+}
+.dialogue-steps li {
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #eaf0eb;
+}
+.dialogue-steps [aria-current] {
+  background: #1b624b;
+  color: #fff;
+}
+.dialogue-lines {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+.dialogue-line-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.dialogue-caption {
+  font-size: 12px;
+  color: #67786d;
+}
+.dialogue-original {
+  font-size: 20px;
+  margin: 6px 0 16px;
+}
+.dialogue-answer {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 6px 0 18px;
+}
+.dialogues label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.dialogues textarea {
+  display: block;
+  width: 100%;
+  min-height: 88px;
+  resize: vertical;
+  font: inherit;
+  font-weight: 400;
+  color: #294638;
+  padding: 12px;
+  border: 1px solid #b6c9bc;
+  border-radius: 8px;
+  margin-top: 10px;
+  background: #fbfdfb;
+}
+.dialogues textarea:focus-visible {
+  outline: 2px solid #237153;
+  outline-offset: 2px;
+}
+.dialogues summary {
+  color: #25674f;
+  cursor: pointer;
+  font-size: 14px;
+}
+.dialogue-tip {
+  padding: 20px;
+  border-radius: 10px;
+  background: #eaf1e6;
+  margin: 20px 0;
+}
+.dialogue-tip p {
+  margin-bottom: 0;
+}
+.dialogue-actions {
+  margin: 24px 0;
+}
+.dialogue-pause h3,
+.dialogue-feedback h3 {
+  font-size: 22px;
+  margin-top: 12px;
+}
+.dialogue-notes {
+  margin-top: 24px;
+}
+.dialogues button {
+  white-space: normal;
+}
+@media (max-width: 620px) {
+  .dialogue-panel {
+    padding: 18px;
+  }
+  .dialogue-intro h2 {
+    font-size: 24px;
+  }
+  .dialogue-original {
+    font-size: 18px;
+  }
+  .dialogue-actions .primary,
+  .dialogue-pause .primary {
+    width: 100%;
+  }
+}

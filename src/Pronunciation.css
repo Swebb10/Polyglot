@@ -1,0 +1,38 @@
+.pronunciation select {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 18px;
+  border: 1px solid #b6c9bc;
+  border-radius: 8px;
+  background: #fff;
+  color: #294638;
+  font: inherit;
+}
+.pronunciation audio {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+}
+.pronunciation-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 4px;
+}
+.pronunciation-actions select {
+  margin-bottom: 0;
+}
+.pronunciation-capture {
+  margin-top: 20px;
+}
+.pronunciation h3 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .pronunciation-actions .primary {
+    width: 100%;
+  }
+}

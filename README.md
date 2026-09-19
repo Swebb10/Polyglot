@@ -33,6 +33,40 @@ Las frases calificadas como Otra vez vuelven a estar disponibles cuando vence su
 
 ## Qué incluye
 
+### Diálogos con traducción bidireccional
+
+En **Diálogos** encontrarás tres conversaciones iniciales de alemán: presentaciones, cafetería y rutina diaria. El ciclo es independiente de los repasos de frases:
+
+1. Lee el diálogo, escucha cada intervención y consulta la traducción de referencia cuando la necesites.
+2. Escribe tu propia traducción al español. Cada cambio guarda el borrador automáticamente.
+3. Guarda la traducción completa. La reconstrucción se habilita **24 horas después**, con fecha y hora visibles. No hace falta dejar abierta la aplicación.
+4. Regresa a **Diálogos → Continuar diálogo**. Reconstruye el alemán a partir de tu español, sin texto original ni audio. Puedes escribir «…» en los huecos que no recuerdes.
+5. Compara tu versión con el original, anota dudas y completa el ciclo. No hay corrección automática: distintas formulaciones pueden ser válidas.
+
+Los borradores, la fecha de regreso, tus notas y los ciclos completados se incluyen en la exportación JSON. Las copias anteriores siguen siendo compatibles y comienzan sin progreso de diálogos. Este módulo no modifica el calendario FSRS ni cuenta como una sesión de tarjetas; su contador de completados aparece en Diálogos. Los demás idiomas muestran un aviso mientras no tengan contenido.
+
+La lectura usa las mismas voces del navegador/sistema que las frases. Los diálogos están incluidos en el código con IDs estables y un idioma asociado, para ampliar el catálogo posteriormente. La espera usa el reloj del dispositivo; no envía notificaciones ni requiere un servidor.
+
+### Escucha con una tarea concreta
+
+En **Escucha** hay tres conversaciones nuevas de alemán, distintas de los diálogos de traducción. Primero escuchas sin transcripción y eliges la idea general; después vuelves a escuchar para responder dos preguntas sobre detalles. Al comprobar las respuestas, aparecen el resultado, las explicaciones y un botón para abrir la transcripción con traducciones desplegables. Puedes escuchar las pistas y cada intervención por separado, a velocidad normal o lenta, y detener la reproducción. El audio se cancela al salir de la práctica.
+
+Las respuestas se guardan al elegirlas. El resultado queda fijo al comprobarlas, y puedes conservar notas y consultar la práctica completada. El contador corresponde a estas preguntas, no a una estimación de nivel. Usa las voces sintéticas del dispositivo y muestra ayuda si falta la voz; no son grabaciones de hablantes. Los datos de escucha se incluyen en las copias JSON, conservando compatibilidad con copias antiguas. Su progreso es independiente de los diálogos de traducción y del calendario de tarjetas.
+
+### Grabarte y comparar tu pronunciación
+
+En **Pronunciación** puedes elegir una frase de tu biblioteca, escuchar el modelo con la voz sintética del dispositivo y grabar tu propio intento. Se solicita acceso al micrófono únicamente al pulsar **Grabar mi voz**. Cada intento dura como máximo 60 segundos; al detenerlo o salir de la sección se libera el micrófono. Se necesita HTTPS (como en Vercel) o localhost y un navegador compatible con grabación de audio.
+
+Reproduce tu intento y el modelo, observa sonidos, pausas y entonación, escribe una nota y pulsa **Guardar grabación**. Puedes guardar varios intentos, consultarlos después, descargarlos individualmente y eliminarlos con confirmación. El texto original de cada intento queda asociado al audio aunque luego edites o borres la frase. Se muestran únicamente las grabaciones del idioma seleccionado. No se puntúa automáticamente la pronunciación.
+
+Los audios se almacenan en **IndexedDB**, separados del progreso de tarjetas. **No se incluyen en la exportación JSON ni se sincronizan entre dispositivos**; usa **Descargar audio** para conservarlos fuera del navegador. Restaurar una copia JSON no elimina ni restaura grabaciones. Borrar los datos del sitio puede eliminarlas. Un intento sin guardar se pierde al salir; si falla el guardado, permanece disponible para descargar o reintentar. El formato del archivo depende de los formatos de grabación que admita el navegador.
+
+### Funciones generales
+
+En **Mi vida** hay tres prácticas iniciales de alemán: aprendizaje, rutina y aficiones. Cada práctica parte de una estructura, propone tres respuestas propias con pistas y ejemplos desplegables, y termina con un pequeño texto personal. Las ayudas se pueden consultar, pero no se copian automáticamente a tus respuestas. Puedes usar datos reales o inventados.
+
+Antes de completar el reto, indica que intentaste decirlo en voz alta. Esto registra una autoevaluación, no una comprobación automática ni una corrección del texto. Puedes revisar tu texto después; al editarlo se reinicia la confirmación oral. Los borradores, notas y fechas se guardan con el progreso y se incluyen en las copias JSON, compatibles con versiones anteriores. El botón **Grabar este texto en Pronunciación** abre el grabador con tu producción personal; el modelo sintético la leerá tal como la escribiste, sin corregirla. Para volver a grabarla tras una recarga, abre el texto desde Mi vida. Los audios conservan su almacenamiento y descarga independientes.
+
 - React + Vite + TypeScript; interfaz en español y diseño adaptable.
 - 20 frases iniciales de alemán, con traducción, tema y contexto.
 - Motor FSRS mediante `ts-fsrs`, con retención objetivo 0.9 e intervalos sin aleatoriedad.
@@ -43,6 +77,8 @@ Las frases calificadas como Otra vez vuelven a estar disponibles cuando vence su
 - Tipografías incluidas en el proyecto: no se descargan de Google Fonts al abrir la aplicación.
 
 ## Dónde se guarda el progreso
+
+En **Mi progreso → Tu práctica por habilidades** se agrupan las evidencias del idioma seleccionado: tarjetas estudiadas y respuestas autovaloradas, diálogos completos y pendientes, resultados de escuchas comprobadas, grabaciones conservadas y textos personales con práctica oral declarada. Puedes desplegar los ejercicios completados y navegar a cada módulo. Los valores se calculan a partir de los datos existentes; no requieren comenzar de nuevo ni cambiar las copias JSON. Las grabaciones se consultan en su almacén local independiente; si no puede leerse, se muestra un error en lugar de un cero. El gráfico semanal y la racha siguen representando exclusivamente repasos de tarjetas. No se asignan porcentajes de dominio ni niveles de idioma.
 
 La clave es `polyglot.state.v1`. Los datos permanecen en este navegador y perfil, incluso al cerrar la pestaña o reiniciar el servidor. **No se sincronizan entre dispositivos**. Borrar datos del navegador o usar modo privado puede eliminarlos. Exporta una copia periódica con **Exportar mi progreso**; puedes restaurarla en otro navegador.
 
@@ -60,6 +96,8 @@ npm.cmd run test:e2e
 ```
 
 Las pruebas de navegador utilizan Google Chrome instalado, contextos aislados y su propio servidor en el puerto 5175; no modifican tu progreso personal ni reutilizan servidores de otros proyectos. Para otra computadora, instala Chrome o adapta `channel` en `playwright.config.ts`. En CI también hay que disponer del navegador.
+
+Si el cierre automático del servidor de pruebas se queda esperando en Windows, puedes iniciar Vite explícitamente en el puerto 5175 y ejecutar las pruebas con `$env:POLYGLOT_TEST_EXTERNAL_SERVER='1'`. En ese modo debes detener ese servidor al terminar; úsalo únicamente con una instancia de este proyecto dedicada a las pruebas.
 
 Si otro proyecto ocupa el 5173, puedes abrir una vista temporal con `npm.cmd run dev -- --port 5174`. El progreso original sigue asociado al 5173 y no aparecerá automáticamente en el 5174. Para continuar con él, vuelve a ejecutar Polyglot en el puerto original cuando quede libre, o restaura una copia exportada en la vista temporal.
 
@@ -82,9 +120,13 @@ docs/
 vercel.json        Configuración de build para Vercel
 ```
 
+## Tutor IA (requiere configuración)
+
+Incluye voz en tiempo real con texto de apoyo, modo solo texto, ayuda en español y revisión final en alemán inicial. Para activarlo, sigue [la guía Tutor IA](docs/TUTOR_IA.md) y completa `.env.local` o las variables del servidor en Vercel. **La conversación real requiere una clave de API, acceso al modelo y facturación.** No escribas tu clave OpenAI en la aplicación. El campo de acceso usa un código privado distinto. Los límites de la interfaz no representan un presupuesto garantizado de API; la guía detalla los controles y sus límites.
+
 ## Firebase y Vercel
 
-Esta entrega no necesita cuentas ni claves. **Firebase todavía no está conectado y la app no está publicada.**
+Las actividades locales no necesitan cuentas ni claves. El Tutor IA requiere la configuración anterior. **Firebase todavía no está conectado.** Los cambios locales deben subirse al repositorio conectado a Vercel para actualizar la versión publicada.
 
 Para publicar en Vercel, importa el repositorio o esta carpeta, selecciona Vite, comando `npm run build` y salida `dist`. `vercel.json` incluye esos valores. El progreso local no se transfiere automáticamente al dominio publicado; usa exportar/restaurar.
 
@@ -93,7 +135,7 @@ La siguiente etapa puede reemplazar el adaptador local por persistencia asíncro
 ## Límites de esta entrega
 
 - Es una colección inicial para practicar, no un curso completo A1–C2. Las métricas no certifican dominio lingüístico.
-- La calificación es manual: no hay corrección por IA, reconocimiento de voz ni evaluación de pronunciación.
+- La calificación de tarjetas es manual. El Tutor IA ofrece transcripción y sugerencias al activarlo; no se evalúa automáticamente la pronunciación.
 - El audio depende de las voces que expone el navegador; la app espera su carga asíncrona, prioriza la variante regional y muestra ayuda de instalación cuando no hay una compatible. En Windows: Configuración → Hora e idioma → Voz → Administrar voces → Agregar voces. Instala alemán, francés, portugués (Brasil) e italiano si faltan. Después, vuelve a comprobar desde el aviso; puede ser necesario reiniciar el navegador. No hay archivos de audio grabados ni servicio de síntesis propio.
 - La respuesta escrita antes de calificar es un borrador temporal; se conservan las respuestas calificadas y la posición de la sesión.
 - No es una PWA: para abrirla localmente, el servidor debe estar en ejecución.

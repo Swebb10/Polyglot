@@ -1,6 +1,9 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs'
 import { z } from 'zod'
 import { languages, starterPhrases } from './data'
+import { dialogueRecordsSchema } from './dialogueEngine'
+import { listeningRecordsSchema } from './listeningEngine'
+import { personalRecordsSchema } from './personalEngine'
 
 const iso = z.string().datetime()
 const number = z.number().finite().nonnegative()
@@ -62,6 +65,9 @@ export const stateSchema = z
       .record(z.string(), z.object({ dailyNewLimit: z.number().int().min(0).max(20) }))
       .default({}),
     introduced: z.record(z.string(), iso).default({}),
+    dialogues: dialogueRecordsSchema,
+    listening: listeningRecordsSchema,
+    personal: personalRecordsSchema,
   })
   .superRefine((state, ctx) => {
     const ids = new Set(state.phrases.map((p) => p.id))
@@ -109,6 +115,9 @@ export const initialState = (): AppState => ({
   session: null,
   settings: {},
   introduced: {},
+  dialogues: {},
+  listening: {},
+  personal: {},
 })
 export function restoreCard(card: StoredCard): Card {
   return {

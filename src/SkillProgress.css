@@ -1,0 +1,64 @@
+.skill-progress {
+  margin-bottom: 32px;
+}
+.skill-progress > p {
+  color: #627568;
+  line-height: 1.7;
+  max-width: 800px;
+}
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.skill-card {
+  background: white;
+  border: 1px solid #dce7df;
+  border-radius: 14px;
+  padding: 24px;
+  min-width: 0;
+}
+.skill-card > svg {
+  color: #247256;
+}
+.skill-card h3 {
+  font-size: 18px;
+}
+.skill-card p {
+  line-height: 1.6;
+}
+.skill-card .skill-number {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 16px 0;
+  color: #1f624a;
+}
+.skill-number span {
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+}
+.skill-note {
+  font-size: 13px;
+  color: #65776c;
+}
+.skill-card summary {
+  cursor: pointer;
+  color: #25674f;
+  font-size: 14px;
+}
+.skill-card ul {
+  padding-left: 20px;
+}
+.skill-card li {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.skill-card small {
+  display: block;
+  color: #687e6d;
+}
+.skill-card > button {
+  margin-top: 16px;
+}

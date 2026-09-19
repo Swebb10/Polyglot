@@ -1,0 +1,77 @@
+.tutor-settings {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.tutor-settings legend {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.tutor select,
+.tutor input[type='password'] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font: inherit;
+  color: #294638;
+  background: white;
+  border: 1px solid #b6c9bc;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 8px 0 18px;
+}
+.tutor .tutor-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.tutor-consent input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.tutor-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.tutor audio {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+}
+.tutor-conversation,
+.tutor-review,
+.tutor-setup {
+  margin: 22px 0;
+}
+.tutor-messages {
+  list-style: none;
+  padding: 0;
+  max-height: 440px;
+  overflow: auto;
+}
+.tutor-messages li {
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+  background: #f0f5ef;
+}
+.tutor-messages .user {
+  background: #eaf1fa;
+  margin-left: 24px;
+}
+.tutor-messages p,
+.tutor-review > p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tutor-messages p {
+  margin: 8px 0 0;
+}

@@ -10,9 +10,11 @@ export default defineConfig({
     viewport: { width: 1440, height: 1000 },
     screenshot: 'only-on-failure',
   },
-  webServer: {
-    command: 'node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5175 --strictPort',
-    url: 'http://127.0.0.1:5175',
-    reuseExistingServer: false,
-  },
+  webServer: process.env.POLYGLOT_TEST_EXTERNAL_SERVER
+    ? undefined
+    : {
+        command: 'node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5175 --strictPort',
+        url: 'http://127.0.0.1:5175',
+        reuseExistingServer: false,
+      },
 })
