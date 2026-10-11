@@ -1,274 +1,181 @@
 import { test, expect, type Page } from '@playwright/test'
 
-async function mockTutor(page: Page, configured = true) {
-  const calls: { action: string; mode?: string }[] = []
-  await page.route('**/api/tutor', async (route) => {
-    if (route.request().method() === 'GET') {
-      await route.fulfill({ json: { configured, durationSeconds: 300 } })
-      return
-    }
-    const data = route.request().postDataJSON()
-    calls.push(data)
-    await route.fulfill({
-      json:
-        data.action === 'start'
-          ? { sdp: 'v=0\r\nmock-answer', ticket: 'test-ticket', durationSeconds: 300 }
-          : { stopped: true },
-    })
-  })
+test.use({
+  launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
+})
+async function setup(page: Page) {
   await page.addInitScript(() => {
     const state = {
-      micRequests: 0,
-      track: {
-        enabled: true,
-        readyState: 'live',
-        stop() {
-          this.readyState = 'ended'
-        },
-      },
-      sent: [] as Record<string, unknown>[],
+      requests: [] as { action: string; samples?: Float32Array }[],
+      stopped: 0,
+      hold: false,
+      fail: false,
+      track: null as MediaStreamTrack | null,
     }
-    let count = 0
-    class Channel {
-      readyState = 'open'
-      onmessage: ((event: { data: string }) => void) | null = null
-      onclose: (() => void) | null = null
+    class FakeWorker {
+      onmessage: ((event: { data: unknown }) => void) | null = null
       onerror = null
-      emit(event: unknown) {
-        this.onmessage?.({ data: JSON.stringify(event) })
-      }
-      send(raw: string) {
-        const event = JSON.parse(raw)
-        state.sent.push(event)
-        if (event.type === 'response.create') {
-          const id = `response-${++count}`
-          const review = event.response.metadata?.polyglot_review === 'true'
-          const text = review
-            ? 'Practicaste presentarte. Recuerda: Ich lerne Deutsch.'
-            : 'Hallo! Wie heißt du?'
-          setTimeout(() => {
-            this.emit({
-              type: 'response.created',
-              response: { id, metadata: event.response.metadata },
-            })
-            this.emit({
-              type: 'response.output_text.delta',
-              item_id: `assistant-${count}`,
-              delta: text,
-            })
-            this.emit({
-              type: 'response.done',
-              response: {
-                id,
-                status: 'completed',
-                metadata: event.response.metadata,
-                output: [{ id: `assistant-${count}`, role: 'assistant', content: [{ text }] }],
+      postMessage(request: {
+        id: number
+        action: string
+        review?: boolean
+        samples?: Float32Array
+      }) {
+        state.requests.push(request)
+        if (state.hold) return
+        setTimeout(
+          () =>
+            this.onmessage?.({
+              data: {
+                id: request.id,
+                type: state.fail ? 'error' : 'result',
+                text: state.fail
+                  ? 'Fallo local de prueba.'
+                  : request.action === 'transcribe'
+                    ? 'Ich lerne Deutsch.'
+                    : request.action === 'reply'
+                      ? request.review
+                        ? 'Practicaste alemán. Comprueba el verbo.'
+                        : 'Hallo! Wie heißt du?'
+                      : '',
               },
-            })
-          }, 10)
-        }
+            }),
+          20,
+        )
       }
-      close() {
-        this.readyState = 'closed'
-        this.onclose?.()
-      }
-    }
-    class Peer {
-      channel = new Channel()
-      connectionState = 'connected'
-      ontrack = null
-      onconnectionstatechange: (() => void) | null = null
-      addTrack() {}
-      addTransceiver() {}
-      createDataChannel() {
-        return this.channel
-      }
-      async createOffer() {
-        return { type: 'offer', sdp: 'v=0\r\nmock-offer' }
-      }
-      async setLocalDescription() {}
-      async setRemoteDescription() {
-        setTimeout(() => this.channel.emit({ type: 'session.created' }), 10)
-      }
-      close() {
-        this.connectionState = 'closed'
-        this.onconnectionstatechange?.()
+      terminate() {
+        state.stopped++
       }
     }
-    Object.defineProperty(window, 'RTCPeerConnection', { value: Peer, configurable: true })
-    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-      value: async () => {
-        state.micRequests++
-        state.track.readyState = 'live'
-        return { getTracks: () => [state.track], getAudioTracks: () => [state.track] }
-      },
-      configurable: true,
-    })
-    Object.assign(window, { tutorTest: state })
+    Object.defineProperty(window, 'Worker', { value: FakeWorker, configurable: true })
+    Object.assign(window, { localTutorTest: state })
+    const get = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
+    navigator.mediaDevices.getUserMedia = async (options) => {
+      const stream = await get(options)
+      state.track = stream.getTracks()[0]
+      return stream
+    }
   })
-  return calls
-}
-async function open(page: Page) {
   await page.goto('/')
   await page.getByRole('button', { name: 'Tutor IA', exact: true }).click()
 }
-async function start(page: Page, mode = 'voice') {
-  await page.getByLabel('Modo', { exact: true }).selectOption(mode)
-  await page.getByLabel('Código privado de Polyglot').fill('my-private-access-code-for-tests')
-  await page.getByLabel('Acepto enviar mi voz o mensajes').check()
-  await page.getByRole('button', { name: 'Iniciar conversación', exact: true }).click()
-  await expect(page.getByText('Hallo! Wie heißt du?', { exact: true })).toBeVisible()
+async function load(page: Page, voice = false) {
+  await page.getByLabel('Acepto descargar los modelos gratuitos').check()
+  await page.getByRole('button', { name: 'Cargar tutor local', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Chat preparado', exact: true })).toBeVisible()
+  if (voice) {
+    await page.getByRole('button', { name: 'Preparar dictado local (+50 MB)', exact: true }).click()
+    await expect(page.getByRole('button', { name: 'Dictado preparado', exact: true })).toBeVisible()
+  }
 }
-
-test('voice session supports text, mute, final review and downloadable transcript', async ({
+test('requires explicit download, supports chat, review and export without API calls', async ({
   page,
 }, testInfo) => {
-  const calls = await mockTutor(page)
-  await open(page)
-  await expect(
-    page.getByRole('button', { name: 'Iniciar conversación', exact: true }),
-  ).toBeDisabled()
-  await start(page)
-  await page.getByRole('button', { name: 'Silenciar micrófono' }).click()
+  const api: string[] = []
+  page.on('request', (request) => {
+    if (request.url().includes('/api/')) api.push(request.url())
+  })
+  await setup(page)
+  await expect(page.getByRole('button', { name: 'Cargar tutor local', exact: true })).toBeDisabled()
+  expect(await page.evaluate(() => (window as any).localTutorTest.requests)).toEqual([])
+  await load(page)
+  await page.getByLabel('Tu mensaje', { exact: true }).fill('Ich heiße Luis.')
+  await page.getByRole('button', { name: 'Enviar mensaje', exact: true }).click()
+  await expect(page.getByText('Hallo! Wie heißt du?', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Revisar últimos turnos', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Tu revisión', exact: true })).toBeVisible()
+  const downloading = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Descargar conversación', exact: true }).click()
+  expect((await downloading).suggestedFilename()).toBe('polyglot-tutor-local.txt')
+  expect(api).toEqual([])
+  await page.screenshot({ path: testInfo.outputPath('tutor-local-desktop.png'), fullPage: true })
+})
+test('records, locally transcribes an editable draft and releases the microphone', async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await setup(page)
+  await load(page, true)
+  await page.getByRole('button', { name: 'Grabar mensaje', exact: true }).click()
+  await expect(page.getByText('Grabando · 1 / 30 s', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Detener grabación', exact: true }).click()
+  await page.getByRole('button', { name: 'Transcribir grabación', exact: true }).click()
+  await expect(page.getByLabel('Tu mensaje', { exact: true })).toHaveValue('Ich lerne Deutsch.')
+  expect(await page.evaluate(() => (window as any).localTutorTest.track.readyState)).toBe('ended')
   expect(
-    await page.evaluate(
-      () =>
-        (window as unknown as { tutorTest: { track: { enabled: boolean } } }).tutorTest.track
-          .enabled,
+    await page.evaluate(() =>
+      (window as any).localTutorTest.requests.some((r: any) => r.action === 'reply'),
     ),
   ).toBe(false)
-  await page.getByLabel('Mensaje de apoyo').fill('Ich heiße Luis.')
-  await page.getByRole('button', { name: 'Enviar mensaje' }).click()
-  await expect(page.getByText('Ich heiße Luis.', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Ayuda en español' }).click()
-  await expect(page.getByText('Necesito ayuda en español.', { exact: false }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Terminar y revisar' }).click()
-  await expect(page.getByRole('heading', { name: 'Tu revisión' })).toBeVisible()
-  await expect(
-    page.getByText('Practicaste presentarte. Recuerda: Ich lerne Deutsch.', { exact: true }),
-  ).toBeVisible()
-  expect(calls.some((call) => call.action === 'stop')).toBe(true)
-  expect(
-    await page.evaluate(
-      () =>
-        (window as unknown as { tutorTest: { track: { readyState: string } } }).tutorTest.track
-          .readyState,
-    ),
-  ).toBe('ended')
-  const downloadPromise = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Descargar conversación y revisión' }).click()
-  const stream = await (await downloadPromise).createReadStream()
-  const chunks = []
-  for await (const chunk of stream!) chunks.push(chunk)
-  const text = Buffer.concat(chunks).toString()
-  expect(text).toContain('Ich heiße Luis.')
-  expect(text).toContain('Practicaste presentarte')
-  expect(text).not.toContain('my-private-access-code')
-  await page.screenshot({ path: testInfo.outputPath('tutor-desktop.png'), fullPage: true })
-})
-
-test('text mode uses no microphone, timer ends session, mobile has no overflow', async ({
-  page,
-}, testInfo) => {
-  await page.clock.install()
-  const calls = await mockTutor(page)
-  await page.setViewportSize({ width: 390, height: 844 })
-  await open(page)
-  await start(page, 'text')
-  expect(
-    await page.evaluate(
-      () => (window as unknown as { tutorTest: { micRequests: number } }).tutorTest.micRequests,
-    ),
-  ).toBe(0)
-  expect(calls[0].mode).toBe('text')
+  await page.getByLabel('Tu mensaje', { exact: true }).fill('Ich lerne Deutsch jeden Tag.')
+  await page.getByRole('button', { name: 'Enviar mensaje', exact: true }).click()
+  await expect(page.getByText('Ich lerne Deutsch jeden Tag.', { exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-  await page.screenshot({ path: testInfo.outputPath('tutor-mobile.png'), fullPage: true })
-  await page.clock.fastForward(270000)
-  await expect(page.getByRole('heading', { name: 'Tu revisión' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Iniciar otra conversación' })).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('tutor-local-mobile.png'), fullPage: true })
 })
-
-test('leaving closes the connection, no access code is stored', async ({ page }) => {
-  const calls = await mockTutor(page)
-  await open(page)
-  await start(page)
+test('cancellation and failure preserve the draft, and navigation releases the worker', async ({
+  page,
+}) => {
+  await setup(page)
+  await load(page)
+  await page.evaluate(() => {
+    ;(window as any).localTutorTest.hold = true
+  })
+  await page.getByLabel('Tu mensaje', { exact: true }).fill('Mi borrador')
+  await page.getByRole('button', { name: 'Enviar mensaje', exact: true }).click()
+  await page.getByRole('button', { name: 'Cancelar operación', exact: true }).click()
+  await expect(page.getByLabel('Tu mensaje', { exact: true })).toHaveValue('Mi borrador')
+  await page.evaluate(() => {
+    ;(window as any).localTutorTest.hold = false
+  })
+  await page.getByRole('button', { name: 'Cargar tutor local', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Chat preparado', exact: true })).toBeVisible()
+  await page.evaluate(() => {
+    ;(window as any).localTutorTest.fail = true
+  })
+  await page.getByRole('button', { name: 'Enviar mensaje', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Fallo local')
+  await expect(page.getByLabel('Tu mensaje', { exact: true })).toHaveValue('Mi borrador')
   await page.getByRole('button', { name: 'Biblioteca', exact: true }).click()
-  await expect.poll(() => calls.filter((call) => call.action === 'stop').length).toBe(1)
-  expect(
-    await page.evaluate(
-      () =>
-        (window as unknown as { tutorTest: { track: { readyState: string } } }).tutorTest.track
-          .readyState,
-    ),
-  ).toBe('ended')
-  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(
-    'my-private-access-code',
-  )
+  expect(await page.evaluate(() => (window as any).localTutorTest.stopped)).toBe(2)
 })
-
-test('missing setup is explicit and German-only scope is clear', async ({ page }) => {
-  await mockTutor(page, false)
-  await open(page)
-  await expect(page.getByRole('heading', { name: 'Falta activar el Tutor IA' })).toBeVisible()
-  await expect(
-    page.getByRole('button', { name: 'Iniciar conversación', exact: true }),
-  ).toBeDisabled()
-  await page.getByRole('button', { name: 'Seleccionar Ruso' }).click()
-  await page.getByRole('button', { name: 'Tutor IA', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'El tutor comienza en alemán' })).toBeVisible()
-})
-
-test('API rejection releases the microphone and permits another attempt', async ({ page }) => {
-  await mockTutor(page)
-  await page.route('**/api/tutor', async (route) => {
-    await route.fulfill(
-      route.request().method() === 'GET'
-        ? { json: { configured: true } }
-        : { status: 401, json: { error: 'Código de acceso incorrecto.' } },
-    )
+test('clearing model cache preserves study data and other caches', async ({ page }) => {
+  await setup(page)
+  await page.evaluate(async () => {
+    const own = await caches.open('polyglot-local-models-v1')
+    await own.put('/fake-model', new Response('model'))
+    const other = await caches.open('other-cache')
+    await other.put('/other', new Response('keep'))
   })
-  await open(page)
-  await page.getByLabel('Código privado de Polyglot').fill('wrong')
-  await page.getByLabel('Acepto enviar mi voz o mensajes').check()
-  await page.getByRole('button', { name: 'Iniciar conversación', exact: true }).click()
-  await expect(page.getByRole('alert')).toContainText('Código de acceso incorrecto.')
-  expect(
-    await page.evaluate(
-      () =>
-        (window as unknown as { tutorTest: { track: { readyState: string } } }).tutorTest.track
-          .readyState,
-    ),
-  ).toBe('ended')
-  await expect(
-    page.getByRole('button', { name: 'Iniciar conversación', exact: true }),
-  ).toBeEnabled()
+  const before = await page.evaluate(() => localStorage.getItem('polyglot.state.v1'))
+  await page.getByText('Privacidad y almacenamiento', { exact: true }).click()
+  await page.getByRole('button', { name: 'Borrar modelos descargados', exact: true }).click()
+  await page.getByRole('button', { name: 'Sí, borrar modelos', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('eliminados')
+  expect(await page.evaluate(() => caches.keys())).toEqual(['other-cache'])
+  expect(await page.evaluate(() => localStorage.getItem('polyglot.state.v1'))).toBe(before)
 })
 
-test('cancelling a pending start closes the remote call when its reply arrives', async ({ page }) => {
-  const calls = await mockTutor(page)
-  let release!: () => void
-  const pending = new Promise<void>((resolve) => { release = resolve })
-  let requested = false
-  await page.route('**/api/tutor', async (route) => {
-    if (route.request().method() !== 'POST' || route.request().postDataJSON().action !== 'start') {
-      await route.fallback()
-      return
-    }
-    requested = true
-    await pending
-    await route.fulfill({ json: { sdp: 'v=0\r\nlate-answer', ticket: 'late-ticket' } })
-  })
-  await open(page)
-  await page.getByLabel('Código privado de Polyglot').fill('my-private-access-code-for-tests')
-  await page.getByLabel('Acepto enviar mi voz o mensajes').check()
-  await page.getByRole('button', { name: 'Iniciar conversación', exact: true }).click()
-  await expect.poll(() => requested).toBe(true)
-  await page.getByRole('button', { name: 'Cancelar conexión' }).click()
-  expect(await page.evaluate(() =>
-    (window as unknown as { tutorTest: { track: { readyState: string } } }).tutorTest.track.readyState,
-  )).toBe('ended')
-  release()
-  await expect.poll(() => calls.filter((call) => call.action === 'stop').length).toBe(1)
-  await expect(page.getByText('Hallo! Wie heißt du?', { exact: true })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Iniciar conversación', exact: true })).toBeEnabled()
+test('passes the selected language to the local tutor and microphone settings', async ({
+  page,
+}) => {
+  await setup(page)
+  for (const [name, id, speech] of [
+    ['Alemán', 'de', 'german'],
+    ['Ruso', 'ru', 'russian'],
+    ['Francés', 'fr', 'french'],
+    ['Italiano', 'it', 'italian'],
+    ['Portugués', 'pt-BR', 'portuguese'],
+  ]) {
+    await page.getByRole('button', { name: `Seleccionar ${name}`, exact: true }).click()
+    await page.getByRole('button', { name: 'Tutor IA', exact: true }).click()
+    await expect(page.getByLabel('Idioma de lectura')).toHaveValue(id)
+    await expect(page.getByLabel('Idioma que vas a hablar')).toHaveValue(speech)
+    await load(page)
+    await page.getByLabel('Tu mensaje', { exact: true }).fill('Hola, quiero practicar.')
+    await page.getByRole('button', { name: 'Enviar mensaje', exact: true }).click()
+    await expect(page.getByText('Hallo! Wie heißt du?', { exact: true })).toBeVisible()
+    const requests = await page.evaluate(() => (window as any).localTutorTest.requests)
+    expect(requests.at(-1)).toMatchObject({ action: 'reply', languageId: id })
+  }
 })

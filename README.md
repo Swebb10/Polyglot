@@ -1,6 +1,6 @@
 # Polyglot
 
-Aplicación personal para aprender idiomas con frases contextualizadas, recuperación activa y repetición espaciada. Primera entrega funcional: alemán, sesiones reanudables y progreso local.
+Aplicación personal para aprender idiomas con frases contextualizadas, recuperación activa y repetición espaciada. Contenido inicial para alemán, ruso, francés, italiano y portugués de Brasil, con sesiones reanudables y progreso local.
 
 ## Abrir y ejecutar
 
@@ -35,21 +35,21 @@ Las frases calificadas como Otra vez vuelven a estar disponibles cuando vence su
 
 ### Diálogos con traducción bidireccional
 
-En **Diálogos** encontrarás tres conversaciones iniciales de alemán: presentaciones, cafetería y rutina diaria. El ciclo es independiente de los repasos de frases:
+En **Diálogos** encontrarás cuatro conversaciones nuevas por idioma: hotel, mercado, planes y direcciones. Alemán conserva además sus tres conversaciones anteriores. El ciclo es independiente de los repasos de frases:
 
 1. Lee el diálogo, escucha cada intervención y consulta la traducción de referencia cuando la necesites.
 2. Escribe tu propia traducción al español. Cada cambio guarda el borrador automáticamente.
 3. Guarda la traducción completa. La reconstrucción se habilita **24 horas después**, con fecha y hora visibles. No hace falta dejar abierta la aplicación.
-4. Regresa a **Diálogos → Continuar diálogo**. Reconstruye el alemán a partir de tu español, sin texto original ni audio. Puedes escribir «…» en los huecos que no recuerdes.
+4. Regresa a **Diálogos → Continuar diálogo**. Reconstruye el idioma seleccionado a partir de tu español, sin texto original ni audio. Puedes escribir «…» en los huecos que no recuerdes.
 5. Compara tu versión con el original, anota dudas y completa el ciclo. No hay corrección automática: distintas formulaciones pueden ser válidas.
 
-Los borradores, la fecha de regreso, tus notas y los ciclos completados se incluyen en la exportación JSON. Las copias anteriores siguen siendo compatibles y comienzan sin progreso de diálogos. Este módulo no modifica el calendario FSRS ni cuenta como una sesión de tarjetas; su contador de completados aparece en Diálogos. Los demás idiomas muestran un aviso mientras no tengan contenido.
+Los borradores, la fecha de regreso, tus notas y los ciclos completados se incluyen en la exportación JSON. Las copias anteriores siguen siendo compatibles y comienzan sin progreso de diálogos. Este módulo no modifica el calendario FSRS ni cuenta como una sesión de tarjetas; su contador de completados aparece en Diálogos. Los cinco idiomas tienen contenido disponible.
 
 La lectura usa las mismas voces del navegador/sistema que las frases. Los diálogos están incluidos en el código con IDs estables y un idioma asociado, para ampliar el catálogo posteriormente. La espera usa el reloj del dispositivo; no envía notificaciones ni requiere un servidor.
 
 ### Escucha con una tarea concreta
 
-En **Escucha** hay tres conversaciones nuevas de alemán, distintas de los diálogos de traducción. Primero escuchas sin transcripción y eliges la idea general; después vuelves a escuchar para responder dos preguntas sobre detalles. Al comprobar las respuestas, aparecen el resultado, las explicaciones y un botón para abrir la transcripción con traducciones desplegables. Puedes escuchar las pistas y cada intervención por separado, a velocidad normal o lenta, y detener la reproducción. El audio se cancela al salir de la práctica.
+En **Escucha** hay cuatro conversaciones por idioma, distintas de los diálogos de traducción, más las tres anteriores de alemán. Primero escuchas sin transcripción y eliges la idea general; después vuelves a escuchar para responder dos preguntas sobre detalles. Al comprobar las respuestas, aparecen el resultado, las explicaciones y un botón para abrir la transcripción con traducciones desplegables. Puedes escuchar las pistas y cada intervención por separado, a velocidad normal o lenta, y detener la reproducción. El audio se cancela al salir de la práctica.
 
 Las respuestas se guardan al elegirlas. El resultado queda fijo al comprobarlas, y puedes conservar notas y consultar la práctica completada. El contador corresponde a estas preguntas, no a una estimación de nivel. Usa las voces sintéticas del dispositivo y muestra ayuda si falta la voz; no son grabaciones de hablantes. Los datos de escucha se incluyen en las copias JSON, conservando compatibilidad con copias antiguas. Su progreso es independiente de los diálogos de traducción y del calendario de tarjetas.
 
@@ -63,18 +63,24 @@ Los audios se almacenan en **IndexedDB**, separados del progreso de tarjetas. **
 
 ### Funciones generales
 
-En **Mi vida** hay tres prácticas iniciales de alemán: aprendizaje, rutina y aficiones. Cada práctica parte de una estructura, propone tres respuestas propias con pistas y ejemplos desplegables, y termina con un pequeño texto personal. Las ayudas se pueden consultar, pero no se copian automáticamente a tus respuestas. Puedes usar datos reales o inventados.
+En **Mi vida** hay cinco prácticas nuevas por idioma: presentación, estudios y trabajo, horarios, tiempo libre y viajes. Alemán conserva también sus tres prácticas anteriores. Cada práctica parte de una estructura, propone tres respuestas propias con pistas y ejemplos desplegables, y termina con un pequeño texto personal. Las ayudas se pueden consultar, pero no se copian automáticamente a tus respuestas. Puedes usar datos reales o inventados.
 
 Antes de completar el reto, indica que intentaste decirlo en voz alta. Esto registra una autoevaluación, no una comprobación automática ni una corrección del texto. Puedes revisar tu texto después; al editarlo se reinicia la confirmación oral. Los borradores, notas y fechas se guardan con el progreso y se incluyen en las copias JSON, compatibles con versiones anteriores. El botón **Grabar este texto en Pronunciación** abre el grabador con tu producción personal; el modelo sintético la leerá tal como la escribiste, sin corregirla. Para volver a grabarla tras una recarga, abre el texto desde Mi vida. Los audios conservan su almacenamiento y descarga independientes.
 
 - React + Vite + TypeScript; interfaz en español y diseño adaptable.
-- 20 frases iniciales de alemán, con traducción, tema y contexto.
+- 395 entradas: 50 frases y 25 palabras nuevas por idioma, además de las 20 frases anteriores de alemán. Filtros de frases y vocabulario en Biblioteca.
 - Motor FSRS mediante `ts-fsrs`, con retención objetivo 0.9 e intervalos sin aleatoriedad.
-- Colecciones separadas para alemán, ruso, francés, portugués de Brasil e italiano. Los otros cuatro idiomas empiezan vacíos y admiten frases personales.
+- Colecciones separadas para alemán, ruso, francés, portugués de Brasil e italiano. Todos incluyen material inicial y admiten entradas personales.
 - Progreso, fechas de repaso, registros y sesión guardados en `localStorage`.
 - Exportación e importación de copias JSON, con validación de estructura y confirmación antes de reemplazar datos.
 - Lectura de frases mediante las voces del navegador/sistema cuando hay una voz compatible instalada.
 - Tipografías incluidas en el proyecto: no se descargan de Google Fonts al abrir la aplicación.
+
+## Apariencia y ampliación del catálogo
+
+La app abre en modo claro por defecto. El botón **Oscuro / Claro** de la barra superior cambia el tema de todas las secciones. La preferencia se guarda en `polyglot.theme` en este navegador y no modifica el progreso.
+
+El paquete `essentials-v1` se añade también al cargar datos anteriores, sin reemplazar entradas editadas, recuperar entradas eliminadas ni alterar una sesión en curso. Las copias guardadas incluyen el paquete y su marcador para evitar duplicados. Consulta [Contenido](docs/CONTENT.md) para ampliar el material.
 
 ## Dónde se guarda el progreso
 
@@ -108,6 +114,9 @@ Si otro proyecto ocupa el 5173, puedes abrir una vista temporal con `npm.cmd run
 ```text
 src/
   data.ts          Idiomas y colección inicial de alemán
+  contentCatalog.ts Frases y vocabulario de los cinco idiomas
+  contentExercises.ts Diálogos, escuchas y retos personales
+  theme.ts/css     Preferencia y colores de ambos temas
   engine.ts        Esquemas, FSRS, sesiones, racha y adaptador local
   App.tsx          Vistas y flujos de interacción
   App.css          Diseño adaptable
@@ -120,13 +129,13 @@ docs/
 vercel.json        Configuración de build para Vercel
 ```
 
-## Tutor IA (requiere configuración)
+## Tutor IA local (sin API de pago)
 
-Incluye voz en tiempo real con texto de apoyo, modo solo texto, ayuda en español y revisión final en alemán inicial. Para activarlo, sigue [la guía Tutor IA](docs/TUTOR_IA.md) y completa `.env.local` o las variables del servidor en Vercel. **La conversación real requiere una clave de API, acceso al modelo y facturación.** No escribas tu clave OpenAI en la aplicación. El campo de acceso usa un código privado distinto. Los límites de la interfaz no representan un presupuesto garantizado de API; la guía detalla los controles y sus límites.
+El tutor funciona por turnos en el navegador: chat, dictado local y lectura con voces instaladas. Cada dispositivo ejecuta sus modelos, sin depender de una PC ni enviar mensajes a un servicio de IA. No requiere cuentas, claves o facturación. La primera carga descarga aproximadamente 550 MB para chat y 50 MB opcionales para dictado; requiere memoria libre y puede ser lento en celulares. Consulta [la guía Tutor IA](docs/TUTOR_IA.md). La integración de pago anterior fue retirada.
 
 ## Firebase y Vercel
 
-Las actividades locales no necesitan cuentas ni claves. El Tutor IA requiere la configuración anterior. **Firebase todavía no está conectado.** Los cambios locales deben subirse al repositorio conectado a Vercel para actualizar la versión publicada.
+Las actividades y el Tutor IA no necesitan cuentas ni claves. **Firebase todavía no está conectado.** Los cambios locales deben subirse al repositorio conectado a Vercel para actualizar la versión publicada.
 
 Para publicar en Vercel, importa el repositorio o esta carpeta, selecciona Vite, comando `npm run build` y salida `dist`. `vercel.json` incluye esos valores. El progreso local no se transfiere automáticamente al dominio publicado; usa exportar/restaurar.
 

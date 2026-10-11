@@ -58,6 +58,7 @@ import {
   type Phrase,
 } from './engine'
 import './App.css'
+import { useTheme } from './theme'
 
 type View =
   | 'today'
@@ -71,7 +72,7 @@ type View =
   | 'tutor'
 const titles = {
   today: 'Tu espacio para aprender',
-  library: 'Tu biblioteca de frases',
+  library: 'Tu biblioteca de frases y palabras',
   progress: 'Cada día cuenta',
   study: 'Un paso más, una frase más',
   dialogues: 'Aprende con diálogos',
@@ -93,6 +94,7 @@ function readInitial() {
 }
 const loadResult = readInitial()
 export default function App() {
+  const { theme, toggle: toggleTheme, themeError } = useTheme()
   const [state, setState] = useState<AppState>(loadResult.state)
   const current = useRef(state)
   const [error, setError] = useState(loadResult.error)
@@ -288,11 +290,15 @@ export default function App() {
         .toLocaleLowerCase()
         .includes(query.toLocaleLowerCase()) &&
       (filter === 'all' ||
-        (filter === 'personal'
-          ? p.source === 'personal'
-          : filter === 'new'
-            ? !state.cards[p.id]
-            : state.cards[p.id] && Date.parse(state.cards[p.id].due) <= clock)),
+        (filter === 'vocabulary'
+          ? p.tags.includes('Palabra')
+          : filter === 'phrases'
+            ? !p.tags.includes('Palabra')
+            : filter === 'personal'
+              ? p.source === 'personal'
+              : filter === 'new'
+                ? !state.cards[p.id]
+                : state.cards[p.id] && Date.parse(state.cards[p.id].due) <= clock)),
   )
   const nav = [
     { id: 'today', title: 'Hoy', Icon: House },
@@ -362,7 +368,7 @@ export default function App() {
               <span className="flag">{l.flag}</span>
               <span>
                 {l.name}
-                <small>{l.id === 'de' ? 'Colección inicial' : 'Tu colección'}</small>
+                <small>Frases y vocabulario</small>
               </span>
               {l.id === state.languageId && <span className="language-dot" />}
             </button>
@@ -390,6 +396,14 @@ export default function App() {
             <strong>{language.name}</strong>
           </span>
           <div className="top-right">
+            <button
+              className="theme-toggle"
+              aria-label={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}
+              aria-pressed={theme === 'dark'}
+              onClick={toggleTheme}
+            >
+              {theme === 'light' ? '☾ Oscuro' : '☀ Claro'}
+            </button>
             <span className="streak">
               <Flame size={17} /> {streak(state, state.languageId, now)} días
             </span>
@@ -399,6 +413,7 @@ export default function App() {
           </div>
         </header>
         <main>
+          {themeError && <p role="status">{themeError}</p>}
           {error && (
             <div className="error" role="alert">
               {error} <button onClick={() => location.reload()}>Recargar</button>
@@ -420,7 +435,7 @@ export default function App() {
                 {view === 'today'
                   ? 'Un poco cada día. Un mundo de posibilidades.'
                   : view === 'library'
-                    ? 'Frases que conectan el idioma con tu vida.'
+                    ? 'Palabras y expresiones para situaciones de tu vida.'
                     : view === 'progress'
                       ? 'Tu constancia, en perspectiva.'
                       : view === 'dialogues'
@@ -553,7 +568,7 @@ export default function App() {
                   <div
                     className="goal-ring"
                     style={{
-                      background: `conic-gradient(#167461 ${Math.min(todayLogs.length / 10, 1) * 360}deg, #e9eeeb 0deg)`,
+                      background: `conic-gradient(var(--progress-fill) ${Math.min(todayLogs.length / 10, 1) * 360}deg, var(--progress-track) 0deg)`,
                     }}
                   >
                     <div>
@@ -628,10 +643,7 @@ export default function App() {
                   <div className="empty">
                     <Globe2 />
                     <h3>Un nuevo idioma, una página en blanco.</h3>
-                    <p>
-                      Añade tus propias frases para empezar. La colección de ejemplo está disponible
-                      en alemán.
-                    </p>
+                    <p>Añade tus propias frases para empezar o revisa tu biblioteca.</p>
                   </div>
                 )}
               </section>
@@ -640,7 +652,7 @@ export default function App() {
                   <Leaf />
                 </span>
                 <p>
-                  <strong>Aprende frases, no palabras sueltas.</strong>
+                  <strong>Dale contexto a cada palabra.</strong>
                   <br />
                   El contexto te ayuda a conectar lo que aprendes con lo que quieres decir.
                 </p>
@@ -665,14 +677,16 @@ export default function App() {
                   value={filter}
                   onChange={(e) => setFilter(e.target.value)}
                 >
-                  <option value="all">Todas las frases</option>
+                  <option value="all">Todo el contenido</option>
+                  <option value="vocabulary">Vocabulario</option>
+                  <option value="phrases">Frases completas</option>
                   <option value="due">Para repasar</option>
                   <option value="new">Nuevas</option>
                   <option value="personal">Mis frases</option>
                 </select>
               </div>
               <div className="result-count">
-                {filtered.length} frases · {language.name}
+                {filtered.length} entradas · {language.name}
               </div>
               <div className="library-list">
                 {filtered.map((p) => (

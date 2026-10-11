@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
-    "test": "vitest run tests/engine.test.ts tests/dialogues.test.ts tests/listening.test.ts tests/personal.test.ts tests/skills.test.ts tests/local-tutor.test.ts",
+    "test": "vitest run tests/engine.test.ts tests/dialogues.test.ts tests/listening.test.ts tests/personal.test.ts tests/skills.test.ts tests/local-tutor.test.ts tests/content.test.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {

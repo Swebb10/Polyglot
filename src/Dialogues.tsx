@@ -8,6 +8,7 @@ import {
 } from './dialogueEngine'
 import type { AppState, Phrase } from './engine'
 import './Dialogues.css'
+import { languages } from './data'
 
 const labels = {
   read: 'Comprender',
@@ -35,6 +36,9 @@ export function Dialogues({
   clock: number
 }) {
   const [selected, setSelected] = useState<string | null>(null)
+  const languageName = languages
+    .find((language) => language.id === state.languageId)!
+    .name.toLowerCase()
   const available = dialogues.filter((dialogue) => dialogue.languageId === state.languageId)
   const dialogue = available.find((item) => item.id === selected)
   const completed = available.filter(
@@ -64,10 +68,7 @@ export function Dialogues({
         {!available.length && (
           <div className="dialogue-panel">
             <h2>Próximamente en este idioma</h2>
-            <p>
-              Los primeros diálogos están disponibles en alemán. Puedes seguir estudiando tus frases
-              de este idioma en la biblioteca.
-            </p>
+            <p>Puedes seguir estudiando tus frases de este idioma en la biblioteca.</p>
           </div>
         )}
         <div className="dialogue-grid">
@@ -155,7 +156,7 @@ export function Dialogues({
       {stage === 'translate' && (
         <p>
           Escribe en español el significado de cada intervención con tus propias palabras. Puedes
-          volver a escuchar el alemán. Tus borradores se guardan al escribir.
+          volver a escuchar el {languageName}. Tus borradores se guardan al escribir.
         </p>
       )}
       {stage === 'waiting' ? (
@@ -168,19 +169,20 @@ export function Dialogues({
             entonces.
           </p>
           <p>
-            En la siguiente etapa verás tu español e intentarás expresarlo en alemán sin consultar
-            el original.
+            En la siguiente etapa verás tu español e intentarás expresarlo en {languageName} sin
+            consultar el original.
           </p>
           <button className="primary" disabled={!ready} onClick={advance}>
-            Reconstruir en alemán <ArrowRight size={17} />
+            Reconstruir en {languageName} <ArrowRight size={17} />
           </button>
         </div>
       ) : (
         <>
           {stage === 'reconstruct' && (
             <p>
-              Usa tu traducción para reconstruir el alemán. Si no recuerdas algo, escribe lo que
-              puedas y usa «…» para los huecos. El original aparecerá cuando termines tu intento.
+              Usa tu traducción para reconstruir el {languageName}. Si no recuerdas algo, escribe lo
+              que puedas y usa «…» para los huecos. El original aparecerá cuando termines tu
+              intento.
             </p>
           )}
           {isComparison && (
@@ -227,8 +229,8 @@ export function Dialogues({
                 </div>
                 {showOriginal && (
                   <div>
-                    <span className="dialogue-caption">Original en alemán</span>
-                    <p lang="de" className="dialogue-original">
+                    <span className="dialogue-caption">Original en {languageName}</span>
+                    <p lang={dialogue.languageId} className="dialogue-original">
                       {line.text}
                     </p>
                   </div>
@@ -258,9 +260,9 @@ export function Dialogues({
                 )}
                 {stage === 'reconstruct' && (
                   <label>
-                    Tu reconstrucción en alemán · {index + 1}
+                    Tu reconstrucción en {languageName} · {index + 1}
                     <textarea
-                      lang="de"
+                      lang={dialogue.languageId}
                       spellCheck={false}
                       autoComplete="off"
                       maxLength={2000}
@@ -272,8 +274,8 @@ export function Dialogues({
                 )}
                 {isComparison && (
                   <div>
-                    <span className="dialogue-caption">Tu reconstrucción en alemán</span>
-                    <p lang="de" className="dialogue-answer">
+                    <span className="dialogue-caption">Tu reconstrucción en {languageName}</span>
+                    <p lang={dialogue.languageId} className="dialogue-answer">
                       {progress.reconstruction[index]}
                     </p>
                   </div>

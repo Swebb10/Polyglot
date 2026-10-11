@@ -8,6 +8,7 @@ import {
   type PersonalProgress,
 } from './personalEngine'
 import './Dialogues.css'
+import { languages } from './data'
 
 export function Personal({
   state,
@@ -19,6 +20,9 @@ export function Personal({
   onRecord: (phrase: Phrase) => void
 }) {
   const [selected, setSelected] = useState<string | null>(null)
+  const languageName = languages
+    .find((language) => language.id === state.languageId)!
+    .name.toLowerCase()
   const lessons = personalLessons.filter((lesson) => lesson.languageId === state.languageId)
   const lesson = lessons.find((item) => item.id === selected)
   const save = (id: string, progress: PersonalProgress) =>
@@ -41,7 +45,7 @@ export function Personal({
         {!lessons.length && (
           <div className="dialogue-panel">
             <h2>Próximamente en este idioma</h2>
-            <p>Las primeras prácticas personales están disponibles en alemán.</p>
+            <p>No hay prácticas disponibles en este idioma.</p>
           </div>
         )}
         <div className="dialogue-grid">
@@ -90,7 +94,7 @@ export function Personal({
         <>
           <div className="dialogue-panel">
             <span className="dialogue-caption">Frase de partida</span>
-            <h3 lang="de" className="dialogue-original">
+            <h3 lang={lesson.languageId} className="dialogue-original">
               {lesson.model}
             </h3>
             <p>{lesson.translation}</p>
@@ -102,7 +106,7 @@ export function Personal({
                 <label>
                   {index + 1}. {task.prompt}
                   <textarea
-                    lang="de"
+                    lang={lesson.languageId}
                     rows={3}
                     maxLength={500}
                     value={progress.answers[index]}
@@ -118,11 +122,11 @@ export function Personal({
                 </label>
                 <details>
                   <summary>Necesito una pista</summary>
-                  <p lang="de">{task.hint}</p>
+                  <p lang={task.hintLanguage ?? lesson.languageId}>{task.hint}</p>
                 </details>
                 <details>
                   <summary>Ver un ejemplo</summary>
-                  <p lang="de">{task.example}</p>
+                  <p lang={lesson.languageId}>{task.example}</p>
                   <p>{task.meaning}</p>
                   <p className="dialogue-muted">
                     Es una posibilidad. Adáptala a lo que tú quieras contar.
@@ -152,15 +156,15 @@ export function Personal({
                   <summary>Consultar mis respuestas y la estructura</summary>
                   <p>{lesson.pattern}</p>
                   {progress.answers.map((answer, index) => (
-                    <p className="dialogue-answer" lang="de" key={index}>
+                    <p className="dialogue-answer" lang={lesson.languageId} key={index}>
                       {answer}
                     </p>
                   ))}
                 </details>
                 <label>
-                  Mi texto en alemán
+                  Mi texto en {languageName}
                   <textarea
-                    lang="de"
+                    lang={lesson.languageId}
                     maxLength={500}
                     rows={5}
                     value={progress.text}
@@ -209,7 +213,7 @@ export function Personal({
               </>
             ) : (
               <>
-                <p className="dialogue-answer" lang="de">
+                <p className="dialogue-answer" lang={lesson.languageId}>
                   {progress.text}
                 </p>
                 {progress.notes && <p className="dialogue-answer">{progress.notes}</p>}

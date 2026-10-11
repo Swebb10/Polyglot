@@ -30,16 +30,14 @@ test('personal production saves drafts, completes, restores backup and opens pro
   expect(JSON.parse(backup).personal['de-my-learning-1'].stage).toBe('completed')
   await page.getByRole('button', { name: 'Revisar mi texto' }).click()
   await expect(page.getByLabel('Lo intenté en voz alta')).not.toBeChecked()
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'personal.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(backup),
-    })
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'personal.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(backup),
+  })
   await page.getByRole('button', { name: 'Restaurar copia', exact: true }).click()
   await page.getByRole('button', { name: 'Mi vida', exact: true }).click()
-  await expect(page.getByText(/1 de 3 prácticas completadas/)).toBeVisible()
+  await expect(page.getByText(/1 de 8 prácticas completadas/)).toBeVisible()
   await page.getByRole('button', { name: 'Ver mi texto' }).click()
   await expect(page.getByText('Practicar las preguntas.', { exact: true })).toBeVisible()
   await page.screenshot({ path: testInfo.outputPath('personal-desktop.png'), fullPage: true })
@@ -62,5 +60,11 @@ test('mobile hints and language separation', async ({ page }, testInfo) => {
   await page.screenshot({ path: testInfo.outputPath('personal-mobile.png'), fullPage: true })
   await page.getByRole('button', { name: 'Seleccionar Ruso' }).click()
   await page.getByRole('button', { name: 'Mi vida', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Próximamente en este idioma' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Empezar práctica', exact: true })).toHaveCount(5)
+  await page.getByRole('button', { name: 'Empezar práctica', exact: true }).first().click()
+  await expect(page.getByRole('heading', { name: 'Меня зовут Алекс.', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Меня зовут Алекс.', exact: true }),
+  ).toHaveAttribute('lang', 'ru')
+  await expect(page.getByText('Ich koche gern.', { exact: true })).toHaveCount(0)
 })

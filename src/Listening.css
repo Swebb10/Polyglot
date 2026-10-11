@@ -8,10 +8,10 @@
   display: block;
   padding: 8px;
   margin-top: 5px;
-  border: 1px solid #b6c9bc;
+  border: 1px solid var(--theme-border-b6c9bc);
   border-radius: 6px;
-  background: white;
-  color: #294638;
+  background: var(--theme-surface-white);
+  color: var(--theme-text-294638);
   font: inherit;
 }
 .listening-player {
@@ -33,20 +33,20 @@
   gap: 12px;
   padding: 12px;
   margin: 8px 0;
-  border: 1px solid #dce6df;
+  border: 1px solid var(--theme-border-dce6df);
   border-radius: 8px;
   font-weight: 400;
   cursor: pointer;
 }
 .listening-option:has(input:checked) {
-  background: #edf5ef;
-  border-color: #287355;
+  background: var(--theme-surface-edf5ef);
+  border-color: var(--theme-border-287355);
 }
 .listening-option input {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  accent-color: #17674f;
+  accent-color: var(--theme-surface-17674f);
 }
 .listening-result {
   margin: 20px 0;

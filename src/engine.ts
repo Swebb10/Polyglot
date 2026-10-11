@@ -1,6 +1,7 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs'
 import { z } from 'zod'
 import { languages, starterPhrases } from './data'
+import { catalogPhrases } from './contentCatalog'
 import { dialogueRecordsSchema } from './dialogueEngine'
 import { listeningRecordsSchema } from './listeningEngine'
 import { personalRecordsSchema } from './personalEngine'
@@ -56,6 +57,7 @@ export const stateSchema = z
   .object({
     version: z.literal(1),
     revision: number.int(),
+    contentPacks: z.array(z.string().max(80)).max(100).default([]),
     languageId,
     phrases: z.array(phraseSchema).max(10000),
     cards: z.record(z.string(), cardSchema),
@@ -108,8 +110,13 @@ export type { Grade }
 export const initialState = (): AppState => ({
   version: 1,
   revision: 0,
+  contentPacks: ['essentials-v1'],
   languageId: 'de',
-  phrases: starterPhrases.map((p) => ({ ...p, tags: [...p.tags], archived: false })),
+  phrases: [...starterPhrases, ...catalogPhrases].map((p) => ({
+    ...p,
+    tags: [...p.tags],
+    archived: false,
+  })),
   cards: {},
   logs: [],
   session: null,
@@ -130,7 +137,17 @@ function storeCard(card: Card): StoredCard {
   return { ...card, due: card.due.toISOString(), last_review: card.last_review?.toISOString() }
 }
 export function parseState(raw: string): AppState {
-  return stateSchema.parse(JSON.parse(raw))
+  const state = stateSchema.parse(JSON.parse(raw))
+  if (state.contentPacks.includes('essentials-v1')) return state
+  const existing = new Set(state.phrases.map((phrase) => phrase.id))
+  const additions = catalogPhrases.filter((phrase) => !existing.has(phrase.id))
+  // Never replace edits, resurrect archived entries, or alter a running study session.
+  if (state.phrases.length + additions.length > 10000) return state
+  return {
+    ...state,
+    contentPacks: [...state.contentPacks, 'essentials-v1'],
+    phrases: [...state.phrases, ...additions.map((p) => ({ ...p, tags: [...p.tags] }))],
+  }
 }
 // Only this adapter knows about browser storage. A cloud adapter can replace it later.
 export const repository = {

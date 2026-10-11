@@ -55,7 +55,7 @@ test('dialogue drafts survive reload; reconstruction waits, hides source and sav
   await page.getByRole('button', { name: 'Completar diálogo', exact: true }).click()
   await page.reload()
   await page.getByRole('button', { name: 'Diálogos', exact: true }).click()
-  await expect(page.getByText(/1 de 3 diálogos completados/)).toBeVisible()
+  await expect(page.getByText(/1 de 7 diálogos completados/)).toBeVisible()
   await page.getByRole('button', { name: 'Ver mi trabajo' }).click()
   await expect(page.getByLabel('Mis dudas y descubrimientos')).toHaveValue(
     'Repasar el orden de las palabras.',
@@ -90,7 +90,12 @@ test('mobile layout and language separation', async ({ page }, testInfo) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Seleccionar Ruso' }).click()
   await page.getByRole('button', { name: 'Diálogos', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Próximamente en este idioma' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Empezar diálogo' })).toHaveCount(4)
+  await page.getByRole('button', { name: 'Empezar diálogo' }).first().click()
+  await expect(page.getByText('Добрый день. У вас есть бронь?', { exact: true })).toBeVisible()
+  await expect(
+    page.getByText('Guten Tag. Haben Sie eine Reservierung?', { exact: true }),
+  ).toHaveCount(0)
   await page.getByRole('button', { name: 'Seleccionar Alemán' }).click()
   await page.getByRole('button', { name: 'Diálogos', exact: true }).click()
   await page.getByRole('button', { name: 'Empezar diálogo' }).first().click()

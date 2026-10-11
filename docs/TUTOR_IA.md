@@ -1,48 +1,40 @@
-# Tutor IA: activación y límites
+# Tutor IA local: texto y audio sin API de pago
 
-La sección **Tutor IA** ofrece alemán inicial en tres situaciones (presentaciones, cafetería y rutina), voz en tiempo real con texto de apoyo, modo solo texto sin solicitar micrófono, ayuda en español y revisión escrita al terminar. Es una integración de OpenAI Realtime sobre WebRTC, no la lectura de voces del sistema. No necesita instalar una voz alemana.
+Polyglot ejecuta modelos públicos dentro del navegador mediante Transformers.js y WebAssembly. El celular no depende de una computadora encendida. No usa OpenAI Realtime, claves de API, un servidor de inferencia ni una alternativa automática de pago. La descarga, el almacenamiento, la memoria y la batería sí usan recursos de tu dispositivo y de tu conexión. No se promete compatibilidad ni velocidad en todos los teléfonos.
 
-## Activar localmente
+## Cómo probarlo
 
-1. Necesitas una cuenta de API de OpenAI con facturación y acceso al modelo Realtime. La interfaz no compra créditos ni crea claves. Crea una clave en tu cuenta de API y guárdala localmente; no la envíes por chat.
-2. Copia `.env.example` a `.env.local` en la raíz de Polyglot (sin reemplazar un archivo existente). Completa:
-   - `OPENAI_API_KEY`: la clave de API.
-   - `TUTOR_ACCESS_CODE`: un código privado distinto de la clave, de al menos 24 caracteres aleatorios. Sirve para autorizar tu uso del tutor.
-   - `TUTOR_ALLOWED_ORIGINS`: las direcciones exactas desde las que lo abrirás, separadas por comas, sin barra final. El ejemplo incluye `http://127.0.0.1:5173` y `http://localhost:5173`.
-   - `OPENAI_REALTIME_MODEL`: `gpt-realtime` por defecto. El modelo debe estar disponible en tu cuenta.
-3. Para generar un código privado puedes ejecutar en tu terminal:
+1. Abre Alemán → Tutor IA en Chrome actualizado. En celular usa la dirección HTTPS publicada; localhost en la PC funciona para desarrollo.
+2. Acepta la descarga y pulsa **Cargar tutor local**. Usa Wi-Fi: chat requiere aproximadamente 550 MB, incluyendo archivos auxiliares y motor. La primera carga puede tardar varios minutos. Puedes cancelarla.
+3. Elige una situación. Pulsa **Iniciar conversación** o escribe directamente y envía tu mensaje.
+4. Para hablar, pulsa **Preparar dictado local (+50 MB)**. Elige Alemán o Español, graba hasta 30 segundos, detén y pulsa **Transcribir grabación**. Revisa o corrige el borrador antes de enviarlo: nunca se envía automáticamente.
+5. Pulsa **Escuchar respuesta** para leer con una voz local del dispositivo. Selecciona el idioma de lectura. Si falta una voz, instala el paquete de voz correspondiente en los ajustes del sistema; no hay sustitución por voz en la nube. La voz está sintetizada, no es la de una persona.
+6. Puedes pedir ayuda en español, solicitar una revisión de los turnos recientes y descargar la conversación como texto. Descárgala antes de salir o comenzar otra.
 
-   ```powershell
-   node -e "console.log(require('node:crypto').randomBytes(24).toString('base64url'))"
-   ```
+## Modelos y límites
 
-4. Reinicia `npm run dev`. Vite sirve la interfaz y `/api/tutor` en el mismo puerto. `npm run preview` sirve únicamente el frontend: no incluye el endpoint de desarrollo.
-5. Abre **Alemán → Tutor IA**, introduce **el código privado de Polyglot** (no la clave OpenAI), acepta el envío de voz/texto e inicia la conversación. Si el micrófono no está disponible, elige **Solo texto**.
+- Chat: `onnx-community/Qwen2.5-0.5B-Instruct`, q8, revisión `cc5cc01a65cc3ff17bdb73a7de33d879f62599b0`. Los pesos ocupan unos 512 MB. Es un modelo pequeño: puede dar respuestas torpes y correcciones equivocadas. El tutor usa el idioma seleccionado: alemán, ruso, francés, italiano o portugués de Brasil, y conserva tres situaciones. Tanto la instrucción de conversación como el idioma de dictado cambian con esa selección. La calidad no está garantizada y puede variar mucho entre idiomas.
+- Dictado: `onnx-community/whisper-tiny`, q8, revisión `ff4177021cc41f7db950912b73ea4fdf7d01d8e7`. Pesos principales de unos 41 MB más archivos auxiliares. Puede omitir o inventar palabras, especialmente con silencio o ruido. No evalúa pronunciación.
+- Se usa un worker y WASM de un solo hilo, sin exigir WebGPU ni configurar cabeceras de aislamiento. Mensajes de hasta 500 caracteres; el contexto del modelo usa los últimos seis mensajes acotados. La transcripción completa sigue visible en pantalla.
+- No hay cobro por tokens ni límite de créditos. Hay límites técnicos: 15 minutos para cargar y 3 minutos por operación. Cancelar termina el worker y libera sus modelos; los archivos completos en caché se pueden reutilizar.
+- Al cambiar de sección, ocultar la pestaña o salir se termina el procesamiento y se libera el micrófono. Al regresar a la misma pantalla habrá que cargar los modelos otra vez desde caché. El borrador se conserva en pantalla si falla una respuesta.
 
-El código de acceso vive en memoria de la pantalla, no en localStorage. Los secretos no usan el prefijo `VITE_`, no se incluyen en el frontend y `.env.local` está ignorado por Git.
+## Privacidad y almacenamiento
 
-## Activar en Vercel
+Los archivos públicos se descargan desde Hugging Face y el motor puede descargarse desde jsDelivr. Estos sitios reciben las solicitudes de descarga, pero la aplicación no les envía la conversación ni las grabaciones. Las voces se filtran con `localService`, sin usar dictado del navegador que pueda enviar audio a un servidor.
 
-El proyecto incluye la función Node `api/tutor.ts`, que utiliza el mismo manejador probado localmente. Configura las variables anteriores en las variables de entorno de Vercel y despliega los cambios. En `TUTOR_ALLOWED_ORIGINS` usa el dominio HTTPS exacto de tu aplicación; añade dominios de preview explícitamente solo si quieres habilitarlos. Configura Node.js 22.12+ o 24. La clave y el código permanecen en el servidor. No basta con subir solamente `dist`: también debe desplegarse la función API.
+Los modelos se almacenan en la caché `polyglot-local-models-v1`. En **Privacidad y almacenamiento → Borrar modelos descargados** puedes eliminarlos con confirmación, sin borrar el progreso de estudio ni otras cachés. El navegador puede desalojar la caché y requerir otra descarga. Cada navegador, dominio y dispositivo tiene sus propios archivos. No se garantiza arrancar toda la aplicación sin conexión: la caché de modelos no sustituye una PWA con soporte offline.
 
-## Funcionamiento y privacidad
+Los mensajes y audios del tutor no se guardan automáticamente ni se incluyen en las copias de progreso. Los archivos de audio temporales se descartan al transcribirlos o salir. La descarga de conversación es voluntaria.
 
-- El servidor valida el código privado y el origen antes de crear una llamada. Configura el modelo, la situación, el idioma y un máximo de 700 tokens de salida por respuesta.
-- El navegador recibe únicamente la respuesta SDP y un permiso firmado para cerrar esa llamada; nunca la clave de OpenAI. Voz y mensajes se envían a OpenAI para generar respuestas y transcripciones. Las transcripciones del micrófono son orientativas y pueden diferir de lo que el modelo oyó.
-- La voz del tutor es generada por IA. La aplicación no guarda los audios de esta conversación. Los mensajes y la revisión se mantienen en memoria hasta salir o iniciar otra conversación: usa **Descargar conversación y revisión** para conservarlos.
-- Al cambiar de sección, ocultar la pestaña, cerrar la página o finalizar, la aplicación libera las pistas del micrófono, cierra WebRTC e intenta colgar la llamada mediante el permiso firmado. Si el servidor no confirma el cierre, se indica cuando la pantalla sigue abierta. No hay reconexión automática que genere nuevas llamadas.
-- La revisión se solicita dentro de la misma conversación en modo texto; no se inventa una revisión cuando falla. Las sugerencias pueden ser incorrectas y no certifican un nivel ni puntúan pronunciación.
+## Desarrollo y publicación
 
-## Consumo: alcance real de los controles
+`npm run dev`, `npm run build` y el despliegue estático de Vite en Vercel son suficientes. No hay endpoint `/api/tutor` ni variables de OpenAI. Si configuraste secretos de la versión antigua en Vercel, ya no los usa esta versión y puedes retirarlos de ese proyecto. No se modifican otras integraciones externas.
 
-La interfaz limita cada sesión a **cinco minutos**: a los 4:30 inicia la revisión, concede hasta 25 segundos para recibirla y cierra la conexión al finalizar. **Finalizar ahora** cierra inmediatamente sin esperar revisión. Evita pulsar Terminar mientras todavía estás hablando para no cortar tu último turno.
+Las pruebas automáticas de interfaz usan un worker simulado para no descargar modelos en cada ejecución. `npm test` cubre límites de contexto y cancelación; `npm run test:e2e` cubre chat, dictado, borrador, caché y regresiones de estudio.
 
-El servidor admite como máximo **12 intentos de inicio por hora por proceso activo**. Este contador es una protección básica de uso personal: **no es una cuota distribuida** y puede reiniciarse o multiplicarse al escalar Vercel. El límite de cinco minutos depende del navegador y **no es un tope garantizado de facturación**. Un usuario autorizado con herramientas de desarrollo puede modificar el cliente o su sesión. Revisa el consumo en la cuenta de API; antes de compartir acceso a más personas, añade autenticación por usuario y cuotas persistentes con control de sesiones desde el servidor. No publiques el código privado.
+Validación del 26 de septiembre de 2026: compilación y análisis de código correctos, 27 pruebas unitarias y 28 recorridos de navegador comprobados (incluyendo la repetición de los casos corregidos). Se probó también el build de producción con los modelos reales en Chrome de escritorio: generó respuestas y transcribió un WAV alemán sintético, sin solicitudes externas durante ambas inferencias. El dictado cometió un error de escritura y las respuestas mostraron las limitaciones del modelo pequeño. No se ha probado físicamente en el POCO X5 Pro.
 
-## Validación realizada y pendiente
+La prueba opcional `node scripts/smoke-local-tutor.mjs` usa Chrome real y modelos reales, con Vite en el puerto 5175. Descarga los modelos en un perfil aislado bajo `node_modules/.cache/tutor-smoke`. Para probar también la transcripción, define `TUTOR_AUDIO_FIXTURE` con la ruta de un WAV de prueba que diga «Ich lerne Deutsch»; se usa el dispositivo de captura simulado de Chrome. No accede al micrófono real del usuario. El script registra texto de prueba y solicitudes externas durante la inferencia. Una prueba en escritorio no demuestra el rendimiento del POCO X5 Pro: la prueba física en ese celular sigue pendiente.
 
-Las pruebas locales comprueban autorización, origen, límites de solicitudes, redacción de errores, permisos firmados de cierre, eventos de conversación, chat, revisión, temporizador y liberación de recursos, usando un proveedor y transporte simulados. No requieren una clave real ni generan consumo de API.
-
-Una vez configurada una clave, queda hacer una prueba real corta: comprobar que oyes al tutor, te entiende, puedes interrumpirlo, enviar texto, pedir ayuda y terminar con revisión. Probar también en el celular y comprobar el consumo en OpenAI. La calidad de voz, la latencia y la disponibilidad del modelo no se verifican con simulaciones.
-
-Referencias oficiales: [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc), [conversaciones Realtime](https://developers.openai.com/api/docs/guides/realtime-conversations), [modelo GPT-Realtime](https://developers.openai.com/api/docs/models/gpt-realtime), [funciones Node de Vercel](https://vercel.com/docs/functions/runtimes/node-js).
+Fuentes: [Transformers.js](https://huggingface.co/docs/transformers.js/en/pipelines), [Qwen ONNX](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct), [Whisper ONNX](https://huggingface.co/onnx-community/whisper-tiny).

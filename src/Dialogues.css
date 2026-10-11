@@ -1,5 +1,5 @@
 .dialogues {
-  color: #294638;
+  color: var(--theme-text-294638);
 }
 .dialogues p {
   line-height: 1.7;
@@ -14,7 +14,7 @@
   letter-spacing: -0.6px;
 }
 .dialogue-muted {
-  color: #64776d;
+  color: var(--theme-text-64776d);
   font-size: 13px;
 }
 .dialogue-grid {
@@ -23,8 +23,8 @@
   gap: 18px;
 }
 .dialogue-panel {
-  background: #fff;
-  border: 1px solid #dde7df;
+  background: var(--theme-surface-fff);
+  border: 1px solid var(--theme-border-dde7df);
   border-radius: 14px;
   padding: 24px;
   min-width: 0;
@@ -34,7 +34,7 @@
   margin: 14px 0 8px;
 }
 .dialogue-status {
-  color: #17674f;
+  color: var(--theme-text-17674f);
   font-weight: 700;
 }
 .dialogue-workspace {
@@ -55,11 +55,11 @@
   font-size: 12px;
   border-radius: 6px;
   padding: 8px 10px;
-  background: #eaf0eb;
+  background: var(--theme-surface-eaf0eb);
 }
 .dialogue-steps [aria-current] {
-  background: #1b624b;
-  color: #fff;
+  background: var(--theme-surface-1b624b);
+  color: var(--theme-text-fff);
 }
 .dialogue-lines {
   display: grid;
@@ -75,7 +75,7 @@
 }
 .dialogue-caption {
   font-size: 12px;
-  color: #67786d;
+  color: var(--theme-text-67786d);
 }
 .dialogue-original {
   font-size: 20px;
@@ -98,26 +98,26 @@
   resize: vertical;
   font: inherit;
   font-weight: 400;
-  color: #294638;
+  color: var(--theme-text-294638);
   padding: 12px;
-  border: 1px solid #b6c9bc;
+  border: 1px solid var(--theme-border-b6c9bc);
   border-radius: 8px;
   margin-top: 10px;
-  background: #fbfdfb;
+  background: var(--theme-surface-fbfdfb);
 }
 .dialogues textarea:focus-visible {
-  outline: 2px solid #237153;
+  outline: 2px solid var(--theme-border-237153);
   outline-offset: 2px;
 }
 .dialogues summary {
-  color: #25674f;
+  color: var(--theme-text-25674f);
   cursor: pointer;
   font-size: 14px;
 }
 .dialogue-tip {
   padding: 20px;
   border-radius: 10px;
-  background: #eaf1e6;
+  background: var(--theme-surface-eaf1e6);
   margin: 20px 0;
 }
 .dialogue-tip p {

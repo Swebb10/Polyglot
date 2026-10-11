@@ -80,7 +80,11 @@ describe('learning and persistence', () => {
     const next = rate(beginSession(initialState(), now), Rating.Again, now)
     expect(getQueue(next, 'de', now)).not.toContain('de-starter-1')
     expect(getQueue(next, 'de', new Date(now.getTime() + 120000))[0]).toBe('de-starter-1')
-    expect(getQueue(next, 'ru', now)).toEqual([])
+    const russianQueue = getQueue(next, 'ru', now)
+    expect(russianQueue).toHaveLength(5)
+    expect(
+      russianQueue.every((id) => next.phrases.find((p) => p.id === id)?.languageId === 'ru'),
+    ).toBe(true)
   })
   it('schedules easy recall farther away than a lapse', () => {
     const s = beginSession(initialState(), now)

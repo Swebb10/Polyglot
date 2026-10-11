@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { addedListening } from './contentExercises'
 
 export type ListeningExercise = {
   id: string
@@ -189,6 +190,7 @@ export const listeningExercises: ListeningExercise[] = [
   },
 ]
 
+listeningExercises.push(...addedListening)
 const progressSchema = z.object({
   stage: z.enum(['gist', 'details', 'review', 'completed']),
   answers: z.array(z.number().int().nonnegative().nullable()).max(10),

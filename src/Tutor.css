@@ -14,9 +14,9 @@
   width: 100%;
   max-width: 100%;
   font: inherit;
-  color: #294638;
-  background: white;
-  border: 1px solid #b6c9bc;
+  color: var(--theme-text-294638);
+  background: var(--theme-surface-white);
+  border: 1px solid var(--theme-border-b6c9bc);
   border-radius: 8px;
   padding: 10px;
   margin: 8px 0 18px;
@@ -61,10 +61,10 @@
   border-radius: 10px;
   padding: 14px;
   margin: 12px 0;
-  background: #f0f5ef;
+  background: var(--theme-surface-f0f5ef);
 }
 .tutor-messages .user {
-  background: #eaf1fa;
+  background: var(--theme-surface-eaf1fa);
   margin-left: 24px;
 }
 .tutor-messages p,

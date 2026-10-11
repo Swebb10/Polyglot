@@ -1,4 +1,4 @@
-import type { TutorScenario } from '../shared/tutor'
+import type { TutorScenario, TutorLanguageId, SpeechLanguage } from '../shared/tutor'
 
 export const MODEL_CACHE = 'polyglot-local-models-v1'
 export const CHAT_MODEL = 'onnx-community/Qwen2.5-0.5B-Instruct'
@@ -8,8 +8,14 @@ export const VOICE_REVISION = 'ff4177021cc41f7db950912b73ea4fdf7d01d8e7'
 export type LocalMessage = { role: 'user' | 'assistant'; content: string }
 export type LocalRequest =
   | { action: 'load'; kind: 'chat' | 'voice' }
-  | { action: 'reply'; messages: LocalMessage[]; scenario: TutorScenario; review?: boolean }
-  | { action: 'transcribe'; samples: Float32Array; language: 'german' | 'spanish' }
+  | {
+      action: 'reply'
+      messages: LocalMessage[]
+      scenario: TutorScenario
+      languageId: TutorLanguageId
+      review?: boolean
+    }
+  | { action: 'transcribe'; samples: Float32Array; language: SpeechLanguage }
 export type WorkerRequest = LocalRequest & { id: number }
 export type WorkerReply =
   | { id: number; type: 'progress'; text: string }

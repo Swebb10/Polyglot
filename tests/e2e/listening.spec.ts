@@ -78,16 +78,14 @@ test('listening hides text, saves choices, gives feedback and restores backup', 
   expect(saved.dialogues).toEqual({})
   expect(saved.cards).toEqual({})
   await page.getByLabel('Lo que descubrí al escuchar').fill('Cambio posterior')
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'listening.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(backup),
-    })
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'listening.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(backup),
+  })
   await page.getByRole('button', { name: 'Restaurar copia', exact: true }).click()
   await page.getByRole('button', { name: 'Escucha', exact: true }).click()
-  await expect(page.getByText(/1 de 3 prácticas completadas/)).toBeVisible()
+  await expect(page.getByText(/1 de 7 prácticas completadas/)).toBeVisible()
   await page.getByRole('button', { name: 'Ver mi práctica' }).click()
   await expect(page.getByLabel('Lo que descubrí al escuchar')).toHaveValue('Zwei significa dos.')
   await page.screenshot({ path: testInfo.outputPath('listening-desktop.png'), fullPage: true })
@@ -119,7 +117,8 @@ test('mobile audio stops on navigation and languages remain separate', async ({
   ).toBeGreaterThan(before)
   await page.getByRole('button', { name: 'Seleccionar Ruso' }).click()
   await page.getByRole('button', { name: 'Escucha', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Próximamente en este idioma' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Empezar escucha' })).toHaveCount(4)
+  await expect(page.getByText(/0 de 4 prácticas completadas/)).toBeVisible()
 })
 
 test('missing voice shows help without disclosing transcript', async ({ page }) => {

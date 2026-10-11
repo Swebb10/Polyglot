@@ -56,7 +56,7 @@ export function Listening({
       {!exercises.length && (
         <div className="dialogue-panel">
           <h2>Próximamente en este idioma</h2>
-          <p>Las primeras prácticas de escucha están disponibles en alemán.</p>
+          <p>No hay prácticas de escucha disponibles en este idioma.</p>
         </div>
       )}
       <div className="dialogue-grid">

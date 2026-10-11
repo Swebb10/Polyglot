@@ -2,7 +2,7 @@
   margin-bottom: 32px;
 }
 .skill-progress > p {
-  color: #627568;
+  color: var(--theme-text-627568);
   line-height: 1.7;
   max-width: 800px;
 }
@@ -13,14 +13,14 @@
   margin-top: 22px;
 }
 .skill-card {
-  background: white;
-  border: 1px solid #dce7df;
+  background: var(--theme-surface-white);
+  border: 1px solid var(--theme-border-dce7df);
   border-radius: 14px;
   padding: 24px;
   min-width: 0;
 }
 .skill-card > svg {
-  color: #247256;
+  color: var(--theme-text-247256);
 }
 .skill-card h3 {
   font-size: 18px;
@@ -32,7 +32,7 @@
   font-size: 28px;
   font-weight: 700;
   margin: 16px 0;
-  color: #1f624a;
+  color: var(--theme-text-1f624a);
 }
 .skill-number span {
   font-size: 14px;
@@ -41,11 +41,11 @@
 }
 .skill-note {
   font-size: 13px;
-  color: #65776c;
+  color: var(--theme-text-65776c);
 }
 .skill-card summary {
   cursor: pointer;
-  color: #25674f;
+  color: var(--theme-text-25674f);
   font-size: 14px;
 }
 .skill-card ul {
@@ -57,7 +57,7 @@
 }
 .skill-card small {
   display: block;
-  color: #687e6d;
+  color: var(--theme-text-687e6d);
 }
 .skill-card > button {
   margin-top: 16px;

@@ -1,7 +1,7 @@
 :root {
   font-family: 'DM Sans Variable', sans-serif;
-  color: #213632;
-  background: #f5f7f6;
+  color: var(--theme-text-213632);
+  background: var(--theme-surface-f5f7f6);
   font-synthesis: none;
   font-weight: 400;
   line-height: 1.5;
@@ -46,13 +46,13 @@ button:active:not(:disabled) {
 }
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #ce9b32;
+  outline: 3px solid var(--theme-border-ce9b32);
   outline-offset: 4px;
 }
 input:focus,
 textarea:focus,
 select:focus {
-  outline: 2px solid #25806d;
+  outline: 2px solid var(--theme-border-25806d);
   outline-offset: 2px;
 }
 h1,
@@ -83,5 +83,5 @@ select {
   min-width: 0;
 }
 ::selection {
-  background: #d8eee4;
+  background: var(--theme-surface-d8eee4);
 }

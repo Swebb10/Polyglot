@@ -1,6 +1,20 @@
 import { z } from 'zod'
+import { addedPersonal } from './contentExercises'
 
-export const personalLessons = [
+export type PersonalLesson = {
+  id: string
+  languageId: string
+  title: string
+  description: string
+  model: string
+  translation: string
+  pattern: string
+  tasks: { prompt: string; hint: string; hintLanguage?: string; example: string; meaning: string }[]
+  challenge: string
+  review: string
+}
+
+export const personalLessons: PersonalLesson[] = [
   {
     id: 'de-my-learning-1',
     languageId: 'de',
@@ -100,7 +114,7 @@ export const personalLessons = [
       'Gern acompaña a un verbo. En Möchtest du mit mir kochen?, kochen queda en infinitivo al final.',
   },
 ]
-export type PersonalLesson = (typeof personalLessons)[number]
+personalLessons.push(...addedPersonal)
 const progressSchema = z.object({
   stage: z.enum(['guided', 'personal', 'completed']),
   answers: z.array(z.string().max(500)).max(10),

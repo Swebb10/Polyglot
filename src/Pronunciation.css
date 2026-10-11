@@ -4,10 +4,10 @@
   width: 100%;
   padding: 10px;
   margin: 8px 0 18px;
-  border: 1px solid #b6c9bc;
+  border: 1px solid var(--theme-border-b6c9bc);
   border-radius: 8px;
-  background: #fff;
-  color: #294638;
+  background: var(--theme-surface-fff);
+  color: var(--theme-text-294638);
   font: inherit;
 }
 .pronunciation audio {

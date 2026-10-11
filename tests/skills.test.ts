@@ -38,7 +38,7 @@ it('separates completed evidence from drafts and uses only checked listening ans
   expect(metrics.pronunciation.recordings).toBe(0)
   state.languageId = 'ru'
   const other = skillProgress(state, [])
-  expect(other.dialogues.total).toBe(0)
+  expect(other.dialogues).toMatchObject({ total: 4, completed: 0, pending: 0 })
   expect(other.listening.questions).toBe(0)
   expect(other.personal.texts).toBe(0)
 })
