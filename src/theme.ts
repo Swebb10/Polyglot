@@ -1,23 +1,24 @@
 import { useState } from 'react'
 
 const KEY = 'polyglot.theme'
-type Theme = 'light' | 'dark'
+export type Theme = 'blue' | 'black' | 'wine'
 export function readTheme(): Theme {
   try {
-    return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'
+    const saved = localStorage.getItem(KEY)
+    if (saved === 'black' || saved === 'wine' || saved === 'blue') return saved
+    return saved === 'dark' ? 'black' : 'blue'
   } catch {
-    return 'light'
+    return 'blue'
   }
 }
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme
-  document.documentElement.style.colorScheme = theme
+  document.documentElement.style.colorScheme = theme === 'blue' ? 'light' : 'dark'
 }
 export function useTheme() {
   const [theme, setTheme] = useState(readTheme)
   const [themeError, setThemeError] = useState('')
-  function toggle() {
-    const next = theme === 'light' ? 'dark' : 'light'
+  function choose(next: Theme) {
     applyTheme(next)
     setTheme(next)
     try {
@@ -27,5 +28,5 @@ export function useTheme() {
       setThemeError('El tema cambió, pero no pudo guardarse en este navegador.')
     }
   }
-  return { theme, toggle, themeError }
+  return { theme, choose, themeError }
 }

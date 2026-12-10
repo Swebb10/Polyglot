@@ -94,7 +94,7 @@ function readInitial() {
 }
 const loadResult = readInitial()
 export default function App() {
-  const { theme, toggle: toggleTheme, themeError } = useTheme()
+  const { theme, choose: chooseTheme, themeError } = useTheme()
   const [state, setState] = useState<AppState>(loadResult.state)
   const current = useRef(state)
   const [error, setError] = useState(loadResult.error)
@@ -396,14 +396,19 @@ export default function App() {
             <strong>{language.name}</strong>
           </span>
           <div className="top-right">
-            <button
-              className="theme-toggle"
-              aria-label={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}
-              aria-pressed={theme === 'dark'}
-              onClick={toggleTheme}
-            >
-              {theme === 'light' ? '☾ Oscuro' : '☀ Claro'}
-            </button>
+            <label className="theme-control">
+              <span>Tema</span>
+              <select
+                className="theme-select"
+                aria-label="Tema de color"
+                value={theme}
+                onChange={(event) => chooseTheme(event.target.value as 'blue' | 'black' | 'wine')}
+              >
+                <option value="blue">Blanco y azul</option>
+                <option value="black">Negro</option>
+                <option value="wine">Vino elegante</option>
+              </select>
+            </label>
             <span className="streak">
               <Flame size={17} /> {streak(state, state.languageId, now)} días
             </span>
