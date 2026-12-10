@@ -404,7 +404,8 @@ export default function App() {
                 value={theme}
                 onChange={(event) =>
                   chooseTheme(
-                    event.target.value as 'light' | 'sunset' | 'blue' | 'black' | 'cyberpunk',
+                    event.target.value as
+                      'light' | 'sunset' | 'blue' | 'black' | 'cyberpunk' | 'fjord',
                   )
                 }
               >
@@ -413,6 +414,7 @@ export default function App() {
                 <option value="blue">Blanco y azul</option>
                 <option value="black">Negro</option>
                 <option value="cyberpunk">Cyberpunk</option>
+                <option value="fjord">Petróleo y granate</option>
               </select>
             </label>
             <span className="streak">

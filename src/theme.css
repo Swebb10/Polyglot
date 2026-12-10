@@ -941,3 +941,80 @@
   outline: 2px solid #00fff7;
   outline-offset: 2px;
 }
+
+:root[data-theme='fjord'] {
+  --theme-surface-fff: #12484c;
+  --theme-surface-white: #12484c;
+  --theme-surface-f5f7f6: #0e2931;
+  --theme-surface-fbfdfb: #12484c;
+  --theme-surface-fcfdfb: #12484c;
+  --theme-surface-eaf2ec: #2b7574;
+  --theme-surface-eaf0eb: #2b7574;
+  --theme-surface-f0f5ef: #2b7574;
+  --theme-surface-166650: #2b7574;
+  --theme-surface-287d5b: #2b7574;
+  --theme-surface-1d705a: #2b7574;
+  --theme-surface-165946: #12484c;
+  --theme-surface-17674f: #12484c;
+  --theme-border-e4eae6: #2b7574;
+  --theme-border-e2e8e2: #2b7574;
+  --theme-border-e6ebe7: #2b7574;
+  --theme-text-white: #e2e2e0;
+  --theme-text-fff: #e2e2e0;
+  --theme-text-278268: #e2e2e0;
+  --theme-text-1e6854: #e2e2e0;
+  --theme-text-233f31: #e2e2e0;
+  --theme-text-3c5146: #e2e2e0;
+  --theme-text-213632: #e2e2e0;
+  --theme-text-1f624a: #e2e2e0;
+  --theme-text-487c64: #e2e2e0;
+  --theme-text-385348: #e2e2e0;
+  --theme-text-17674f: #e2e2e0;
+  --theme-text-6e7b73: #e2e2e0;
+  --theme-text-63746a: #e2e2e0;
+  --theme-text-64786a: #e2e2e0;
+  --theme-text-6f8070: #e2e2e0;
+  --theme-text-6c7c6e: #e2e2e0;
+  --theme-text-8b713b: #e2e2e0;
+  --theme-surface-a24436: #861211;
+  --theme-border-237153: #2b7574;
+  --progress-fill: #e2e2e0;
+  --progress-track: #2b7574;
+}
+:root[data-theme='fjord'] h1,
+:root[data-theme='fjord'] h2,
+:root[data-theme='fjord'] h3,
+:root[data-theme='fjord'] .brand-dot {
+  color: #e2e2e0;
+}
+:root[data-theme='fjord'] button.primary {
+  background: #861211;
+  border-color: #861211;
+  color: #e2e2e0;
+}
+:root[data-theme='fjord'] .daily-card,
+:root[data-theme='fjord'] .stat-card {
+  background: #e2e2e0;
+  color: #0e2931;
+  border-color: #2b7574;
+}
+:root[data-theme='fjord'] .daily-card h3,
+:root[data-theme='fjord'] .stat-card strong {
+  color: #0e2931;
+}
+:root[data-theme='fjord'] .daily-card p,
+:root[data-theme='fjord'] .stat-card span,
+:root[data-theme='fjord'] .stat-card small {
+  color: #12484c;
+}
+:root[data-theme='fjord'] .stat-card .stat-icon {
+  background: #2b7574;
+  color: #e2e2e0;
+}
+:root[data-theme='fjord'] button:focus-visible,
+:root[data-theme='fjord'] select:focus-visible,
+:root[data-theme='fjord'] input:focus-visible,
+:root[data-theme='fjord'] textarea:focus-visible {
+  outline: 2px solid #e2e2e0;
+  outline-offset: 2px;
+}
