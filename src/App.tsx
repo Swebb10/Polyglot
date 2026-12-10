@@ -365,7 +365,7 @@ export default function App() {
                 }
               }}
             >
-              <span className="flag">{l.flag}</span>
+              <span className={`flag ${l.id === 'ca' ? 'flag-catalan' : ''}`}>{l.flag}</span>
               <span>
                 {l.name}
                 <small>Frases y vocabulario</small>

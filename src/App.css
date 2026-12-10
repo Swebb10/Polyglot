@@ -94,6 +94,10 @@
 .flag {
   font-size: 22px;
 }
+.flag-catalan {
+  font-size: 16px;
+  font-weight: 500;
+}
 .language-item small {
   display: block;
   color: var(--theme-text-718075);
