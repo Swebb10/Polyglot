@@ -25,6 +25,8 @@ export const tutorLanguages = {
   fr: { name: 'francés', target: 'French', speech: 'french' },
   it: { name: 'italiano', target: 'Italian', speech: 'italian' },
   'pt-BR': { name: 'portugués', target: 'Brazilian Portuguese', speech: 'portuguese' },
+  ca: { name: 'catalán', target: 'Catalan', speech: 'catalan' },
+  'zh-CN': { name: 'chino mandarín', target: 'Mandarin Chinese', speech: 'chinese' },
 } as const
 export type TutorLanguageId = keyof typeof tutorLanguages
 export type SpeechLanguage = (typeof tutorLanguages)[TutorLanguageId]['speech'] | 'spanish'

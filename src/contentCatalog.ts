@@ -1,6 +1,6 @@
 // Authored beginner material. Row keys are permanent: saved cards refer to them.
-// Columns: key | Spanish | German | Russian | French | Italian | Brazilian Portuguese.
-export const catalogLanguages = ['de', 'ru', 'fr', 'it', 'pt-BR'] as const
+// Columns: key | Spanish | German | Russian | French | Italian | Brazilian Portuguese | Catalan | Mandarin Chinese.
+export const catalogLanguages = ['de', 'ru', 'fr', 'it', 'pt-BR', 'ca', 'zh-CN'] as const
 const rows = `hello|Hola.|Hallo!|Привет!|Salut !|Ciao!|Olá!
 morning|Buenos días.|Guten Morgen!|Доброе утро!|Bonjour !|Buongiorno!|Bom dia!
 evening|Buenas noches. (saludo)|Guten Abend!|Добрый вечер!|Bonsoir !|Buonasera!|Boa noite!
@@ -75,7 +75,47 @@ w-today|hoy|heute|сегодня|aujourd'hui|oggi|hoje
 w-tomorrow|mañana (día siguiente)|morgen|завтра|demain|domani|amanhã
 w-small|pequeño|klein|маленький|petit|piccolo|pequeno
 w-big|grande|groß|большой|grand|grande|grande
-w-learn|aprender|lernen|учиться|apprendre|imparare|aprender`
+w-learn|aprender|lernen|учиться|apprendre|imparare|aprender||
+repeat|¿Puedes repetirlo, por favor?|Kannst du das bitte wiederholen?|Повтори, пожалуйста.|Tu peux répéter, s'il te plaît ?|Puoi ripeterlo, per favore?|Pode repetir, por favor?|Ho pots repetir, si us plau?|请再说一遍，好吗？
+slowplease|Más despacio, por favor.|Bitte langsamer.|Помедленнее, пожалуйста.|Plus lentement, s'il vous plaît.|Più lentamente, per favore.|Mais devagar, por favor.|Més a poc a poc, si us plau.|请说慢一点。
+wherefrom|¿De dónde eres?|Woher kommst du?|Откуда ты?|D'où viens-tu ?|Di dove sei?|De onde você é?|D'on ets?|你从哪里来？
+whatdo|¿A qué te dedicas?|Was machst du beruflich?|Кем ты работаешь?|Qu'est-ce que tu fais dans la vie ?|Che lavoro fai?|O que você faz da vida?|A què et dediques?|你做什么工作？
+myhobby|En mi tiempo libre, me gusta leer.|In meiner Freizeit lese ich gern.|В свободное время я люблю читать.|Pendant mon temps libre, j'aime lire.|Nel tempo libero mi piace leggere.|No meu tempo livre, gosto de ler.|En el meu temps lliure, m'agrada llegir.|我空闲的时候喜欢看书。
+needtime|Hoy no tengo mucho tiempo.|Heute habe ich nicht viel Zeit.|Сегодня у меня мало времени.|Je n'ai pas beaucoup de temps aujourd'hui.|Oggi non ho molto tempo.|Hoje não tenho muito tempo.|Avui no tinc gaire temps.|我今天没有太多时间。
+meetwhen|¿Cuándo nos vemos?|Wann treffen wir uns?|Когда мы встретимся?|Quand est-ce qu'on se retrouve ?|Quando ci vediamo?|Quando a gente se encontra?|Quan ens veiem?|我们什么时候见面？
+meetplace|Nos vemos delante de la estación.|Wir treffen uns vor dem Bahnhof.|Встретимся перед вокзалом.|On se retrouve devant la gare.|Ci vediamo davanti alla stazione.|A gente se encontra em frente à estação.|Ens veiem davant de l'estació.|我们在车站前面见。
+train|¿A qué hora sale el tren?|Wann fährt der Zug ab?|Во сколько отправляется поезд?|À quelle heure part le train ?|A che ora parte il treno?|A que horas o trem parte?|A quina hora surt el tren?|火车几点出发？
+platform|¿De qué andén sale?|Von welchem Gleis fährt er ab?|С какой платформы он отправляется?|De quel quai part-il ?|Da quale binario parte?|De qual plataforma ele sai?|De quina via surt?|从几号站台出发？
+checkin|Quisiera hacer el registro de entrada.|Ich möchte einchecken.|Я хотел(а) бы зарегистрироваться.|Je voudrais m'enregistrer.|Vorrei fare il check-in.|Gostaria de fazer o check-in.|Voldria fer el registre d'entrada.|我想办理入住。
+keyplease|¿Me da la llave, por favor?|Könnte ich bitte den Schlüssel haben?|Можно мне ключ, пожалуйста?|Je peux avoir la clé, s'il vous plaît ?|Posso avere la chiave, per favore?|Pode me dar a chave, por favor?|Em pot donar la clau, si us plau?|请给我钥匙，好吗？
+allergy|Soy alérgico a los cacahuetes.|Ich bin allergisch gegen Erdnüsse.|У меня аллергия на арахис.|Je suis allergique aux cacahuètes.|Sono allergico alle arachidi.|Tenho alergia a amendoim.|Soc al·lèrgic als cacauets.|我对花生过敏。
+vegetarian|¿Tiene una opción vegetariana?|Haben Sie eine vegetarische Option?|У вас есть вегетарианское блюдо?|Avez-vous un plat végétarien ?|Avete un piatto vegetariano?|Tem uma opção vegetariana?|Teniu alguna opció vegetariana?|有素食选择吗？
+weather|¿Qué tiempo hará mañana?|Wie wird das Wetter morgen?|Какая завтра будет погода?|Quel temps fera-t-il demain ?|Che tempo farà domani?|Como estará o tempo amanhã?|Quin temps farà demà?|明天天气怎么样？
+umbrella|Voy a llevar un paraguas.|Ich nehme einen Regenschirm mit.|Я возьму зонт.|Je vais prendre un parapluie.|Porterò un ombrello.|Vou levar um guarda-chuva.|Agafaré un paraigua.|我要带一把伞。
+calllater|Te llamo más tarde.|Ich rufe dich später an.|Я позвоню тебе позже.|Je t'appelle plus tard.|Ti chiamo più tardi.|Te ligo mais tarde.|Et truco més tard.|我晚点给你打电话。
+message|Te mando un mensaje esta tarde.|Ich schreibe dir heute Nachmittag eine Nachricht.|Я напишу тебе сегодня днём.|Je t'envoie un message cet après-midi.|Ti mando un messaggio questo pomeriggio.|Vou te mandar uma mensagem hoje à tarde.|T'enviaré un missatge aquesta tarda.|我今天下午给你发消息。
+thankhelp|Gracias por ayudarme.|Danke, dass du mir hilfst.|Спасибо, что помогаешь мне.|Merci de m'aider.|Grazie per avermi aiutato.|Obrigado por me ajudar.|Gràcies per ajudar-me.|谢谢你帮我。
+ready|Estoy listo para empezar.|Ich bin bereit anzufangen.|Я готов(а) начать.|Je suis prêt à commencer.|Sono pronto a cominciare.|Estou pronto para começar.|Estic a punt per començar.|我准备好开始了。
+w-family|la familia|die Familie|семья|la famille|la famiglia|a família|la família|家庭
+w-school|la escuela|die Schule|школа|l'école|la scuola|a escola|l'escola|学校
+w-train|el tren|der Zug|поезд|le train|il treno|o trem|el tren|火车
+w-car|el coche|das Auto|машина|la voiture|l'auto|o carro|el cotxe|汽车
+w-bus|el autobús|der Bus|автобус|le bus|l'autobus|o ônibus|l'autobús|公交车
+w-market|el mercado|der Markt|рынок|le marché|il mercato|o mercado|el mercat|市场
+w-fruit|la fruta|das Obst|фрукты|les fruits|la frutta|a fruta|la fruita|水果
+w-breakfast|el desayuno|das Frühstück|завтрак|le petit-déjeuner|la colazione|o café da manhã|l'esmorzar|早餐
+w-familyfriend|la familia (personas)|die Familie|родственники|la famille|la famiglia|a família|la família|家人
+w-language|el idioma|die Sprache|язык|la langue|la lingua|o idioma|la llengua|语言
+w-work|el trabajo|die Arbeit|работа|le travail|il lavoro|o trabalho|la feina|工作
+w-money|el dinero|das Geld|деньги|l'argent|il denaro|o dinheiro|els diners|钱
+w-key|la llave|der Schlüssel|ключ|la clé|la chiave|a chave|la clau|钥匙
+w-clothes|la ropa|die Kleidung|одежда|les vêtements|i vestiti|a roupa|la roba|衣服
+w-food|la comida|das Essen|еда|la nourriture|il cibo|a comida|el menjar|食物
+w-night|la noche|die Nacht|ночь|la nuit|la notte|a noite|la nit|晚上
+w-morning|la mañana|der Morgen|утро|le matin|la mattina|a manhã|el matí|早上
+w-name|el nombre|der Name|имя|le nom|il nome|o nome|el nom|名字
+w-question|la pregunta|die Frage|вопрос|la question|la domanda|a pergunta|la pregunta|问题
+w-answer|la respuesta|die Antwort|ответ|la réponse|la risposta|a resposta|la resposta|回答`
 
 const topics = [
   'Saludos',
@@ -119,6 +159,8 @@ const languageNotes: Record<string, string> = {
   fr: 'Aprende el artículo junto al sustantivo; l’ se usa ante vocal y puede ser masculino o femenino.',
   it: 'Aprende el artículo junto al sustantivo; l’ se usa ante vocal y puede ser masculino o femenino.',
   'pt-BR': 'Portugués de Brasil. Aprende también el artículo: o o a.',
+  ca: 'El catalán tiene variación regional; este material usa formas generales del catalán central.',
+  'zh-CN': 'Mandarín con caracteres simplificados y pinyin en contexto cuando es útil.',
 }
 const specialNotes: Record<string, string> = {
   'pt-BR-thanks': 'Quien habla suele decir obrigado si es hombre y obrigada si es mujer.',
@@ -129,19 +171,21 @@ const specialNotes: Record<string, string> = {
     'Saludo al llegar por la tarde-noche; no es necesariamente la despedida antes de dormir.',
 }
 export const catalogPhrases = catalogLanguages.flatMap((languageId, languageIndex) =>
-  catalogRows.map((row, index) => ({
-    id: `${languageId}-essentials-${row.key}`,
-    languageId,
-    text: row.texts[languageIndex],
-    translation: row.translation,
-    tags: row.key.startsWith('w-') ? ['Vocabulario', 'Palabra'] : [topic(index), 'Frase'],
-    context: row.key.startsWith('w-')
-      ? languageNotes[languageId]
-      : (specialNotes[`${languageId}-${row.key}`] ??
-        specialNotes[row.key] ??
-        `Práctica inicial: ${topic(index).toLowerCase()}. Escucha, repite y adapta la frase a una situación propia.`),
-    source: 'starter' as const,
-    createdAt: '2026-10-10T00:00:00.000Z',
-    archived: false,
-  })),
+  catalogRows
+    .filter((row) => !!row.texts[languageIndex])
+    .map((row, index) => ({
+      id: `${languageId}-essentials-${row.key}`,
+      languageId,
+      text: row.texts[languageIndex] || '',
+      translation: row.translation,
+      tags: row.key.startsWith('w-') ? ['Vocabulario', 'Palabra'] : [topic(index), 'Frase'],
+      context: row.key.startsWith('w-')
+        ? languageNotes[languageId]
+        : (specialNotes[`${languageId}-${row.key}`] ??
+          specialNotes[row.key] ??
+          `Práctica inicial: ${topic(index).toLowerCase()}. Escucha, repite y adapta la frase a una situación propia.`),
+      source: 'starter' as const,
+      createdAt: '2026-10-10T00:00:00.000Z',
+      archived: false,
+    })),
 )

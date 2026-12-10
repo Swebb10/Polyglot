@@ -98,7 +98,7 @@ test('invalid backup preserves data and a valid backup restores after confirmati
     mimeType: 'application/json',
     buffer: Buffer.from(backup),
   })
-  await expect(page.getByRole('dialog')).toContainText('395 frases y 1 respuestas')
+  await expect(page.getByRole('dialog')).toContainText('605 frases y 1 respuestas')
   await page.getByRole('button', { name: 'Restaurar copia', exact: true }).click()
   await page.getByRole('button', { name: 'Continuar sesión' }).click()
   await expect(page.getByText('Frase 2 de 5')).toBeVisible()

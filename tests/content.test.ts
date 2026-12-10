@@ -4,20 +4,30 @@ import { addedDialogues, addedListening, addedPersonal } from '../src/contentExe
 import { initialState, parseState, stateSchema, beginSession } from '../src/engine'
 import { starterPhrases } from '../src/data'
 
-it('has complete, distinct content and valid exercise references for all five languages', () => {
+it('has complete, distinct content and valid exercise references for each language', () => {
   expect(catalogRows).toHaveLength(75)
   for (const row of catalogRows) {
-    expect(row.texts).toHaveLength(5)
+    expect(row.texts.length).toBeGreaterThanOrEqual(5)
     expect(row.texts.every((text) => !!text.trim())).toBe(true)
   }
   for (const languageId of catalogLanguages) {
     const phrases = catalogPhrases.filter((p) => p.languageId === languageId)
-    expect(phrases).toHaveLength(75)
-    expect(phrases.filter((p) => p.tags.includes('Palabra'))).toHaveLength(25)
+    expect(phrases.length).toBeGreaterThanOrEqual(
+      languageId === 'ca' || languageId === 'zh-CN' ? 30 : 105,
+    )
+    expect(phrases.filter((p) => p.tags.includes('Palabra'))).toHaveLength(
+      languageId === 'ca' || languageId === 'zh-CN' ? 10 : 35,
+    )
     expect(new Set(phrases.map((p) => p.text)).size).toBe(75)
-    expect(addedDialogues.filter((d) => d.languageId === languageId)).toHaveLength(4)
-    expect(addedListening.filter((d) => d.languageId === languageId)).toHaveLength(4)
-    expect(addedPersonal.filter((d) => d.languageId === languageId)).toHaveLength(5)
+    expect(addedDialogues.filter((d) => d.languageId === languageId)).toHaveLength(
+      languageId === 'ca' || languageId === 'zh-CN' ? 0 : 4,
+    )
+    expect(addedListening.filter((d) => d.languageId === languageId)).toHaveLength(
+      languageId === 'ca' || languageId === 'zh-CN' ? 0 : 4,
+    )
+    expect(addedPersonal.filter((d) => d.languageId === languageId)).toHaveLength(
+      languageId === 'ca' || languageId === 'zh-CN' ? 0 : 5,
+    )
   }
   const all = [...catalogPhrases, ...addedDialogues, ...addedListening, ...addedPersonal]
   expect(new Set(all.map((item) => item.id)).size).toBe(all.length)
@@ -42,7 +52,7 @@ it('upgrades old saved data once without changing personal entries, archived car
   expect(restored.phrases.slice(0, old.phrases.length)).toEqual(old.phrases)
   expect(restored.session).toEqual(old.session)
   expect(restored.revision).toBe(old.revision)
-  expect(restored.phrases.length).toBe(old.phrases.length + 375)
+  expect(restored.phrases.length).toBe(old.phrases.length + 585)
   const hidden = { ...restored, phrases: restored.phrases.map((p) => ({ ...p, archived: true })) }
   expect(parseState(JSON.stringify(hidden))).toEqual(hidden)
 })

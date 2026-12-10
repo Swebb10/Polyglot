@@ -1,6 +1,6 @@
 # Polyglot
 
-Aplicación personal para aprender idiomas con frases contextualizadas, recuperación activa y repetición espaciada. Contenido inicial para alemán, ruso, francés, italiano y portugués de Brasil, con sesiones reanudables y progreso local.
+Aplicación personal para aprender idiomas con frases contextualizadas, recuperación activa y repetición espaciada. Contenido inicial para alemán, ruso, francés, italiano, portugués de Brasil, catalán y chino mandarín, con sesiones reanudables y progreso local.
 
 ## Abrir y ejecutar
 
@@ -43,7 +43,7 @@ En **Diálogos** encontrarás cuatro conversaciones nuevas por idioma: hotel, me
 4. Regresa a **Diálogos → Continuar diálogo**. Reconstruye el idioma seleccionado a partir de tu español, sin texto original ni audio. Puedes escribir «…» en los huecos que no recuerdes.
 5. Compara tu versión con el original, anota dudas y completa el ciclo. No hay corrección automática: distintas formulaciones pueden ser válidas.
 
-Los borradores, la fecha de regreso, tus notas y los ciclos completados se incluyen en la exportación JSON. Las copias anteriores siguen siendo compatibles y comienzan sin progreso de diálogos. Este módulo no modifica el calendario FSRS ni cuenta como una sesión de tarjetas; su contador de completados aparece en Diálogos. Los cinco idiomas tienen contenido disponible.
+Los borradores, la fecha de regreso, tus notas y los ciclos completados se incluyen en la exportación JSON. Las copias anteriores siguen siendo compatibles y comienzan sin progreso de diálogos. Este módulo no modifica el calendario FSRS ni cuenta como una sesión de tarjetas; su contador de completados aparece en Diálogos. Los siete idiomas tienen frases para estudiar. Diálogos, escucha y retos personales están disponibles en los cinco idiomas originales.
 
 La lectura usa las mismas voces del navegador/sistema que las frases. Los diálogos están incluidos en el código con IDs estables y un idioma asociado, para ampliar el catálogo posteriormente. La espera usa el reloj del dispositivo; no envía notificaciones ni requiere un servidor.
 
@@ -68,7 +68,7 @@ En **Mi vida** hay cinco prácticas nuevas por idioma: presentación, estudios y
 Antes de completar el reto, indica que intentaste decirlo en voz alta. Esto registra una autoevaluación, no una comprobación automática ni una corrección del texto. Puedes revisar tu texto después; al editarlo se reinicia la confirmación oral. Los borradores, notas y fechas se guardan con el progreso y se incluyen en las copias JSON, compatibles con versiones anteriores. El botón **Grabar este texto en Pronunciación** abre el grabador con tu producción personal; el modelo sintético la leerá tal como la escribiste, sin corregirla. Para volver a grabarla tras una recarga, abre el texto desde Mi vida. Los audios conservan su almacenamiento y descarga independientes.
 
 - React + Vite + TypeScript; interfaz en español y diseño adaptable.
-- 395 entradas: 50 frases y 25 palabras nuevas por idioma, además de las 20 frases anteriores de alemán. Filtros de frases y vocabulario en Biblioteca.
+- 605 entradas: 20 frases y 10 palabras nuevas por idioma; 20 frases y 10 palabras más por cada uno de los cinco idiomas iniciales, además del catálogo previo y las 20 frases antiguas de alemán. Filtros de frases y vocabulario en Biblioteca.
 - Motor FSRS mediante `ts-fsrs`, con retención objetivo 0.9 e intervalos sin aleatoriedad.
 - Colecciones separadas para alemán, ruso, francés, portugués de Brasil e italiano. Todos incluyen material inicial y admiten entradas personales.
 - Progreso, fechas de repaso, registros y sesión guardados en `localStorage`.
@@ -114,7 +114,7 @@ Si otro proyecto ocupa el 5173, puedes abrir una vista temporal con `npm.cmd run
 ```text
 src/
   data.ts          Idiomas y colección inicial de alemán
-  contentCatalog.ts Frases y vocabulario de los cinco idiomas
+  contentCatalog.ts Frases y vocabulario de los siete idiomas
   contentExercises.ts Diálogos, escuchas y retos personales
   theme.ts/css     Preferencia y colores de ambos temas
   engine.ts        Esquemas, FSRS, sesiones, racha y adaptador local

@@ -4,6 +4,8 @@ export const languages = [
   { id: 'fr', name: 'Francés', native: 'Français', flag: '🇫🇷', locale: 'fr-FR' },
   { id: 'pt-BR', name: 'Portugués', native: 'Português · Brasil', flag: '🇧🇷', locale: 'pt-BR' },
   { id: 'it', name: 'Italiano', native: 'Italiano', flag: '🇮🇹', locale: 'it-IT' },
+  { id: 'ca', name: 'Catalán', native: 'Català', flag: '🏴󠁥󠁳󠁣󠁴󠁿', locale: 'ca-ES' },
+  { id: 'zh-CN', name: 'Chino mandarín', native: '普通话 · 简体中文', flag: '🇨🇳', locale: 'zh-CN' },
 ] as const
 const examples = [
   [

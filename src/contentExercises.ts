@@ -61,16 +61,18 @@ function lines(rows: string, languageIndex: number) {
     return { speaker, translation, text: texts[languageIndex] }
   })
 }
-export const addedDialogues: Dialogue[] = catalogLanguages.flatMap((languageId, index) =>
-  scenes.map((scene) => ({
-    id: `${languageId}-essentials-dialogue-${scene.key}`,
-    languageId,
-    title: scene.title,
-    description: scene.description,
-    tip: scene.tip,
-    lines: lines(scene.rows, index),
-  })),
-)
+export const addedDialogues: Dialogue[] = catalogLanguages
+  .slice(0, 5)
+  .flatMap((languageId, index) =>
+    scenes.map((scene) => ({
+      id: `${languageId}-essentials-dialogue-${scene.key}`,
+      languageId,
+      title: scene.title,
+      description: scene.description,
+      tip: scene.tip,
+      lines: lines(scene.rows, index),
+    })),
+  )
 
 type Question = ListeningExercise['questions'][number]
 const listeningScenes: (Scene & { questions: Question[] })[] = [

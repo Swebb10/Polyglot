@@ -110,7 +110,7 @@ export type { Grade }
 export const initialState = (): AppState => ({
   version: 1,
   revision: 0,
-  contentPacks: ['essentials-v1'],
+  contentPacks: ['essentials-v1', 'essentials-v2'],
   languageId: 'de',
   phrases: [...starterPhrases, ...catalogPhrases].map((p) => ({
     ...p,
@@ -138,14 +138,14 @@ function storeCard(card: Card): StoredCard {
 }
 export function parseState(raw: string): AppState {
   const state = stateSchema.parse(JSON.parse(raw))
-  if (state.contentPacks.includes('essentials-v1')) return state
+  if (state.contentPacks.includes('essentials-v2')) return state
   const existing = new Set(state.phrases.map((phrase) => phrase.id))
   const additions = catalogPhrases.filter((phrase) => !existing.has(phrase.id))
   // Never replace edits, resurrect archived entries, or alter a running study session.
   if (state.phrases.length + additions.length > 10000) return state
   return {
     ...state,
-    contentPacks: [...state.contentPacks, 'essentials-v1'],
+    contentPacks: [...state.contentPacks, 'essentials-v2'],
     phrases: [...state.phrases, ...additions.map((p) => ({ ...p, tags: [...p.tags] }))],
   }
 }

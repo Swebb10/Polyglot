@@ -1,20 +1,22 @@
 # Catálogo inicial multilingüe
 
-El paquete `essentials-v1` añade material redactado para practicar situaciones cotidianas. No representa un curso completo ni acredita un nivel.
+Los paquetes `essentials-v1` y `essentials-v2` añaden material redactado para practicar situaciones cotidianas. No representa un curso completo ni acredita un nivel.
 
 | Idioma              | Biblioteca (frases / palabras) | Diálogos | Escuchas | Mi vida |
 | ------------------- | ------------------------------ | -------- | -------- | ------- |
-| Alemán              | 70 / 25                        | 7        | 7        | 8       |
-| Ruso                | 50 / 25                        | 4        | 4        | 5       |
-| Francés             | 50 / 25                        | 4        | 4        | 5       |
-| Italiano            | 50 / 25                        | 4        | 4        | 5       |
-| Portugués de Brasil | 50 / 25                        | 4        | 4        | 5       |
+| Alemán              | 90 / 35                        | 7        | 7        | 8       |
+| Ruso                | 70 / 35                        | 4        | 4        | 5       |
+| Francés             | 70 / 35                        | 4        | 4        | 5       |
+| Italiano            | 70 / 35                        | 4        | 4        | 5       |
+| Portugués de Brasil | 70 / 35                        | 4        | 4        | 5       |
+| Catalán             | 20 / 10                        | 0        | 0        | 0       |
+| Chino mandarín      | 20 / 10                        | 0        | 0        | 0       |
 
-Los totales incluyen el material alemán anterior. Las entradas personales se añaden a estas cantidades.
+Las cantidades de alemán, ruso, francés, italiano y portugués reflejan lo nuevo que se añade al paquete. Catalán y mandarín reciben una colección inicial de 20 frases y 10 palabras cada uno. Se conservan las 20 frases anteriores de alemán. Las entradas personales se añaden a estas cantidades.
 
 ## Organización
 
-- `src/contentCatalog.ts`: cada fila tiene una clave estable, traducción española y texto en el orden alemán, ruso, francés, italiano y portugués de Brasil. Incluye saludos, presentaciones, aprendizaje, rutina, ocio, comida, compras, viajes y tiempo atmosférico.
+- `src/contentCatalog.ts`: cada fila tiene una clave estable, traducción española y texto en el orden alemán, ruso, francés, italiano, portugués de Brasil, catalán y mandarín. Incluye saludos, presentaciones, aprendizaje, rutina, ocio, comida, compras, viajes y tiempo atmosférico.
 - `src/contentExercises.ts`: diálogos de hotel, mercado, planes y direcciones; escuchas sobre una clase, comida, lluvia y un bolso perdido; cinco retos personales por idioma. Las escuchas tienen tres preguntas con una respuesta correcta, explicación y referencia a la intervención que sirve de evidencia.
 - Pronunciación utiliza la biblioteca ampliada y los textos de Mi vida. Estudio y repasos utilizan el mismo calendario que antes. Mi progreso calcula evidencias reales; añadir material no marca ejercicios como completados.
 - El tutor usa el idioma seleccionado y conserva sus tres situaciones. Las respuestas son generadas y su calidad depende del modelo local; el catálogo no se genera durante el uso.
