@@ -1018,3 +1018,140 @@
   outline: 2px solid #e2e2e0;
   outline-offset: 2px;
 }
+
+/* Updated user palettes: warm graphite and violet garden. */
+:root[data-theme='sunset'] {
+  --theme-surface-fff: #232933;
+  --theme-surface-white: #232933;
+  --theme-surface-f5f7f6: #232933;
+  --theme-surface-fbfdfb: #2d333c;
+  --theme-surface-fcfdfb: #2d333c;
+  --theme-surface-eaf2ec: #859f89;
+  --theme-surface-eaf0eb: #859f89;
+  --theme-surface-f0f5ef: #859f89;
+  --theme-surface-166650: #859f89;
+  --theme-surface-287d5b: #859f89;
+  --theme-surface-1d705a: #859f89;
+  --theme-surface-165946: #2d333c;
+  --theme-surface-17674f: #2d333c;
+  --theme-border-e4eae6: #859f89;
+  --theme-border-e2e8e2: #859f89;
+  --theme-border-e6ebe7: #859f89;
+  --theme-text-white: #232933;
+  --theme-text-fff: #ffd3af;
+  --theme-text-278268: #ffd3af;
+  --theme-text-1e6854: #ffd3af;
+  --theme-text-233f31: #ffd3af;
+  --theme-text-3c5146: #ffd3af;
+  --theme-text-213632: #ffd3af;
+  --theme-text-1f624a: #ffd3af;
+  --theme-text-487c64: #ffd3af;
+  --theme-text-385348: #ffd3af;
+  --theme-text-17674f: #ffd3af;
+  --theme-text-6e7b73: #e8e7e3;
+  --theme-text-63746a: #e8e7e3;
+  --theme-text-64786a: #e8e7e3;
+  --theme-text-6f8070: #e8e7e3;
+  --theme-text-6c7c6e: #e8e7e3;
+  --theme-text-8b713b: #e06050;
+  --theme-surface-a24436: #e06050;
+  --progress-fill: #e06050;
+  --progress-track: #859f89;
+}
+:root[data-theme='sunset'] .daily-card,
+:root[data-theme='sunset'] .stat-card {
+  background: #ffd3af;
+  color: #232933;
+  border-color: #e06050;
+}
+:root[data-theme='sunset'] .daily-card h3,
+:root[data-theme='sunset'] .stat-card strong {
+  color: #232933;
+}
+:root[data-theme='sunset'] .daily-card p,
+:root[data-theme='sunset'] .stat-card span,
+:root[data-theme='sunset'] .stat-card small {
+  color: #534b43;
+}
+:root[data-theme='sunset'] .stat-card .stat-icon {
+  background: #859f89;
+  color: #232933;
+}
+:root[data-theme='sunset'] button.primary {
+  background: #e06050;
+  border-color: #e06050;
+  color: #232933;
+}
+:root[data-theme='sunset'] h1,
+:root[data-theme='sunset'] h2,
+:root[data-theme='sunset'] h3 {
+  color: #ffd3af;
+}
+
+:root[data-theme='fjord'] {
+  --theme-surface-fff: #2e3464;
+  --theme-surface-white: #2e3464;
+  --theme-surface-f5f7f6: #25294f;
+  --theme-surface-fbfdfb: #2e3464;
+  --theme-surface-fcfdfb: #2e3464;
+  --theme-surface-eaf2ec: #845ee8;
+  --theme-surface-eaf0eb: #845ee8;
+  --theme-surface-f0f5ef: #845ee8;
+  --theme-surface-166650: #845ee8;
+  --theme-surface-287d5b: #845ee8;
+  --theme-surface-1d705a: #845ee8;
+  --theme-surface-165946: #2e3464;
+  --theme-surface-17674f: #2e3464;
+  --theme-border-e4eae6: #845ee8;
+  --theme-border-e2e8e2: #845ee8;
+  --theme-border-e6ebe7: #845ee8;
+  --theme-text-white: #ffffff;
+  --theme-text-fff: #ffffff;
+  --theme-text-278268: #88fa98;
+  --theme-text-1e6854: #88fa98;
+  --theme-text-233f31: #88fa98;
+  --theme-text-3c5146: #88fa98;
+  --theme-text-213632: #88fa98;
+  --theme-text-1f624a: #88fa98;
+  --theme-text-487c64: #f788cf;
+  --theme-text-385348: #f788cf;
+  --theme-text-17674f: #88fa98;
+  --theme-text-6e7b73: #e4e5f1;
+  --theme-text-63746a: #e4e5f1;
+  --theme-text-64786a: #e4e5f1;
+  --theme-text-6f8070: #e4e5f1;
+  --theme-text-6c7c6e: #e4e5f1;
+  --theme-text-8b713b: #f788cf;
+  --theme-surface-a24436: #f788cf;
+  --progress-fill: #88fa98;
+  --progress-track: #845ee8;
+}
+:root[data-theme='fjord'] h1,
+:root[data-theme='fjord'] h2,
+:root[data-theme='fjord'] h3 {
+  color: #88fa98;
+}
+:root[data-theme='fjord'] button.primary {
+  background: #845ee8;
+  border-color: #f788cf;
+  color: #ffffff;
+}
+:root[data-theme='fjord'] .daily-card,
+:root[data-theme='fjord'] .stat-card {
+  background: #88fa98;
+  color: #232933;
+  border-color: #845ee8;
+}
+:root[data-theme='fjord'] .daily-card h3,
+:root[data-theme='fjord'] .stat-card strong {
+  color: #232933;
+}
+:root[data-theme='fjord'] .daily-card p,
+:root[data-theme='fjord'] .stat-card span,
+:root[data-theme='fjord'] .stat-card small {
+  color: #2e3464;
+}
+:root[data-theme='fjord'] .stat-card .stat-icon {
+  background: #845ee8;
+  color: #ffffff;
+}

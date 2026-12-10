@@ -410,11 +410,11 @@ export default function App() {
                 }
               >
                 <option value="light">Claro original</option>
-                <option value="sunset">Paleta atardecer</option>
+                <option value="sunset">Grafito cálido</option>
                 <option value="blue">Blanco y azul</option>
                 <option value="black">Negro</option>
                 <option value="cyberpunk">Cyberpunk</option>
-                <option value="fjord">Petróleo y granate</option>
+                <option value="fjord">Violeta y lima</option>
               </select>
             </label>
             <span className="streak">
