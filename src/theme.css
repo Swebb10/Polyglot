@@ -135,7 +135,7 @@
   --theme-text-294638: #294638;
   --theme-text-64776d: #64776d;
   --theme-border-dde7df: #dde7df;
-  --theme-text-17674f: #17674f;
+  --theme-text-17674f: #20212b;
   --theme-surface-eaf0eb: #eaf0eb;
   --theme-surface-1b624b: #1b624b;
   --theme-text-67786d: #67786d;
@@ -190,7 +190,7 @@
   }
 }
 
-:root[data-theme='dark'] {
+:root[data-theme='sunset'] {
   --theme-surface-fff: #1a2a23;
   --theme-border-e4eae6: #385349;
   --theme-surface-166650: #172e23;
@@ -355,24 +355,49 @@
   --progress-track: #1a2a23;
   --progress-fill: #77d1b0;
   --progress-track: #304a3d;
+  --theme-surface-fff: #2d4354;
+  --theme-surface-white: #2d4354;
+  --theme-surface-f5f7f6: #20212b;
+  --theme-surface-fbfdfb: #2d4354;
+  --theme-surface-fcfdfb: #2d4354;
+  --theme-surface-eaf2ec: #534145;
+  --theme-surface-eaf0eb: #534145;
+  --theme-surface-f0f5ef: #534145;
+  --theme-border-e4eae6: #73766a;
+  --theme-border-e2e8e2: #73766a;
+  --theme-text-278268: #fed7a5;
+  --theme-text-1e6854: #fed7a5;
+  --theme-text-233f31: #fed7a5;
+  --theme-text-3c5146: #fed7a5;
+  --theme-text-213632: #fed7a5;
+  --theme-text-1f624a: #fed7a5;
+  --theme-text-6e7b73: #d8d8d1;
+  --theme-text-63746a: #d8d8d1;
+  --theme-text-64786a: #d8d8d1;
+  --theme-text-6f8070: #d8d8d1;
+  --theme-text-6c7c6e: #d8d8d1;
+  --theme-text-8b713b: #fed7a5;
+  --theme-surface-a24436: #9e6752;
+  --progress-fill: #fed7a5;
+  --progress-track: #73766a;
 }
-:root[data-theme='dark'] .daily-card,
-:root[data-theme='dark'] .stat-card {
-  background: #f4f6f5;
-  color: #17251f;
-  border-color: #d5dfd9;
+:root[data-theme='sunset'] .daily-card,
+:root[data-theme='sunset'] .stat-card {
+  background: #fed7a5;
+  color: #20212b;
+  border-color: #9e6752;
 }
-:root[data-theme='dark'] .daily-card h3,
-:root[data-theme='dark'] .stat-card strong {
-  color: #17251f;
+:root[data-theme='sunset'] .daily-card h3,
+:root[data-theme='sunset'] .stat-card strong {
+  color: #20212b;
 }
-:root[data-theme='dark'] .daily-card p,
-:root[data-theme='dark'] .stat-card span,
-:root[data-theme='dark'] .stat-card small {
-  color: #4c5b53;
+:root[data-theme='sunset'] .daily-card p,
+:root[data-theme='sunset'] .stat-card span,
+:root[data-theme='sunset'] .stat-card small {
+  color: #534145;
 }
-:root[data-theme='dark'] .stat-card .stat-icon {
-  background: #e6eee9;
+:root[data-theme='sunset'] .stat-card .stat-icon {
+  background: #9e6752;
   color: #17674f;
 }
 

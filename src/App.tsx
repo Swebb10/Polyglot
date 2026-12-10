@@ -404,12 +404,12 @@ export default function App() {
                 value={theme}
                 onChange={(event) =>
                   chooseTheme(
-                    event.target.value as 'light' | 'dark' | 'blue' | 'black' | 'cyberpunk',
+                    event.target.value as 'light' | 'sunset' | 'blue' | 'black' | 'cyberpunk',
                   )
                 }
               >
                 <option value="light">Claro original</option>
-                <option value="dark">Oscuro original</option>
+                <option value="sunset">Paleta atardecer</option>
                 <option value="blue">Blanco y azul</option>
                 <option value="black">Negro</option>
                 <option value="cyberpunk">Cyberpunk</option>
