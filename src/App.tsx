@@ -402,11 +402,17 @@ export default function App() {
                 className="theme-select"
                 aria-label="Tema de color"
                 value={theme}
-                onChange={(event) => chooseTheme(event.target.value as 'blue' | 'black' | 'wine')}
+                onChange={(event) =>
+                  chooseTheme(
+                    event.target.value as 'light' | 'dark' | 'blue' | 'black' | 'cyberpunk',
+                  )
+                }
               >
+                <option value="light">Claro original</option>
+                <option value="dark">Oscuro original</option>
                 <option value="blue">Blanco y azul</option>
                 <option value="black">Negro</option>
-                <option value="wine">Vino elegante</option>
+                <option value="cyberpunk">Cyberpunk</option>
               </select>
             </label>
             <span className="streak">

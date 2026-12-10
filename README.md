@@ -78,7 +78,7 @@ Antes de completar el reto, indica que intentaste decirlo en voz alta. Esto regi
 
 ## Apariencia y ampliación del catálogo
 
-La app ofrece tres temas desde el selector de la barra superior: **Blanco y azul**, **Negro** y **Vino elegante**. Blanco y azul es el tema inicial. La preferencia se guarda en `polyglot.theme` en este navegador y no modifica el progreso.
+La app conserva sus temas **Claro original** y **Oscuro original**, y añade **Blanco y azul**, **Negro** y **Cyberpunk**. Se elige desde la barra superior; Claro original es el tema inicial. La preferencia se guarda en `polyglot.theme` en este navegador y no modifica el progreso.
 
 El paquete `essentials-v1` se añade también al cargar datos anteriores, sin reemplazar entradas editadas, recuperar entradas eliminadas ni alterar una sesión en curso. Las copias guardadas incluyen el paquete y su marcador para evitar duplicados. Consulta [Contenido](docs/CONTENT.md) para ampliar el material.
 
