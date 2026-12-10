@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { addedDialogues } from './contentExercises'
+import { addedDialogues, extendedDialogues } from './contentExercises'
 
 export type Dialogue = {
   id: string
@@ -95,6 +95,7 @@ export const dialogues: Dialogue[] = [
 ]
 
 dialogues.push(...addedDialogues)
+dialogues.push(...extendedDialogues)
 
 export const dialogueProgressSchema = z.object({
   stage: z.enum(['read', 'translate', 'waiting', 'reconstruct', 'compare', 'completed']),
