@@ -1360,3 +1360,28 @@
   background: #fb0000;
   color: #ffffff;
 }
+:root[data-theme='porcelain'] .nav-item.selected {
+  background: #fb0000;
+  color: #ffffff;
+}
+:root[data-theme='porcelain'] .language-item.active {
+  background: #fb0000;
+  color: #ffffff;
+}
+:root[data-theme='porcelain'] .language-item.active small,
+:root[data-theme='porcelain'] .language-item.active .language-code {
+  color: #ffffff;
+}
+:root[data-theme='porcelain'] .goal-ring strong,
+:root[data-theme='porcelain'] .goal-ring strong span,
+:root[data-theme='porcelain'] .goal-ring small {
+  color: #1b2ca9;
+}
+:root[data-theme='porcelain'] .goal-ring > div {
+  background: #f8fdfb;
+}
+:root[data-theme='porcelain'] .language-badge,
+:root[data-theme='porcelain'] .language-pill {
+  background: #fb0000;
+  color: #ffffff;
+}
