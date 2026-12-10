@@ -1385,3 +1385,54 @@
   background: #fb0000;
   color: #ffffff;
 }
+:root[data-theme='porcelain'] .brand-icon {
+  background: #fb0000;
+  color: #ffffff;
+}
+:root[data-theme='porcelain'] .hero-pill {
+  background: #fb0000;
+  border-color: #fb0000;
+  color: #ffffff;
+}
+:root[data-theme='porcelain'] .hero-pill strong,
+:root[data-theme='porcelain'] .hero-pill span {
+  color: #ffffff;
+}
+:root[data-theme='porcelain'] .hero-bottom > button.primary {
+  background: #fb0000;
+  border-color: #fb0000;
+  color: #ffffff;
+}
+:root[data-theme='porcelain'] .hero-bottom > span,
+:root[data-theme='porcelain'] .section-heading > div > p,
+:root[data-theme='porcelain'] .text-button,
+:root[data-theme='porcelain'] .preview-card > p,
+:root[data-theme='porcelain'] .preview-footer,
+:root[data-theme='porcelain'] .result-count,
+:root[data-theme='porcelain'] .library-card p,
+:root[data-theme='porcelain'] .library-card details,
+:root[data-theme='porcelain'] .library-card-side small,
+:root[data-theme='porcelain'] footer,
+:root[data-theme='porcelain'] footer span {
+  color: #fb0000;
+}
+:root[data-theme='porcelain'] .preview-card .topic,
+:root[data-theme='porcelain'] .library-card .topic,
+:root[data-theme='porcelain'] .library-card .status {
+  background: #fb0000;
+  color: #ffffff;
+}
+:root[data-theme='porcelain'] .preview-card .icon-button,
+:root[data-theme='porcelain'] .library-card .icon-button {
+  color: #fb0000;
+}
+:root[data-theme='porcelain'] .language-item:not(.active) .flag {
+  color: #1b2ca9;
+}
+:root[data-theme='porcelain'] .language-item.active .language-dot {
+  background: #ffffff;
+}
+:root[data-theme='porcelain'] .local-note svg,
+:root[data-theme='porcelain'] .footer-save svg {
+  color: #fb0000;
+}
