@@ -78,7 +78,7 @@ Antes de completar el reto, indica que intentaste decirlo en voz alta. Esto regi
 
 ## Apariencia y ampliación del catálogo
 
-La app conserva sus temas **Claro original** y **Grafito cálido**, y añade **Blanco y azul**, **Negro**, **Cyberpunk** y **Violeta y lima**. Se elige desde la barra superior; Claro original es el tema inicial. La preferencia se guarda en `polyglot.theme` en este navegador y no modifica el progreso.
+La app conserva sus temas **Claro original** y **Noche cítrica**, y añade **Blanco y azul**, **Negro**, **Cyberpunk**, **Carbón y rojo** y **Porcelana azul y rojo**. Se elige desde la barra superior; Claro original es el tema inicial. La preferencia se guarda en `polyglot.theme` en este navegador y no modifica el progreso.
 
 El paquete `essentials-v1` se añade también al cargar datos anteriores, sin reemplazar entradas editadas, recuperar entradas eliminadas ni alterar una sesión en curso. Las copias guardadas incluyen el paquete y su marcador para evitar duplicados. Consulta [Contenido](docs/CONTENT.md) para ampliar el material.
 

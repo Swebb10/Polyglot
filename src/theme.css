@@ -1155,3 +1155,208 @@
   background: #845ee8;
   color: #ffffff;
 }
+
+/* Latest requested palettes */
+:root[data-theme='fjord'] {
+  --theme-surface-fff: #2c2929;
+  --theme-surface-white: #2c2929;
+  --theme-surface-f5f7f6: #2c2929;
+  --theme-surface-fbfdfb: #393536;
+  --theme-surface-fcfdfb: #393536;
+  --theme-surface-eaf2ec: #ed0e0c;
+  --theme-surface-eaf0eb: #ed0e0c;
+  --theme-surface-f0f5ef: #ed0e0c;
+  --theme-surface-166650: #ed0e0c;
+  --theme-surface-287d5b: #ed0e0c;
+  --theme-surface-1d705a: #ed0e0c;
+  --theme-surface-165946: #393536;
+  --theme-surface-17674f: #393536;
+  --theme-border-e4eae6: #ed0e0c;
+  --theme-border-e2e8e2: #ed0e0c;
+  --theme-border-e6ebe7: #ed0e0c;
+  --theme-text-white: #e9eeed;
+  --theme-text-fff: #e9eeed;
+  --theme-text-278268: #e9eeed;
+  --theme-text-1e6854: #e9eeed;
+  --theme-text-233f31: #e9eeed;
+  --theme-text-3c5146: #e9eeed;
+  --theme-text-213632: #e9eeed;
+  --theme-text-1f624a: #e9eeed;
+  --theme-text-487c64: #e9eeed;
+  --theme-text-385348: #e9eeed;
+  --theme-text-17674f: #e9eeed;
+  --theme-text-6e7b73: #e9eeed;
+  --theme-text-63746a: #e9eeed;
+  --theme-text-64786a: #e9eeed;
+  --theme-text-6f8070: #e9eeed;
+  --theme-text-6c7c6e: #e9eeed;
+  --theme-text-8b713b: #ed0e0c;
+  --theme-surface-a24436: #ed0e0c;
+  --progress-fill: #ed0e0c;
+  --progress-track: #e9eeed;
+}
+:root[data-theme='fjord'] h1,
+:root[data-theme='fjord'] h2,
+:root[data-theme='fjord'] h3 {
+  color: #e9eeed;
+}
+:root[data-theme='fjord'] button.primary {
+  background: #ed0e0c;
+  border-color: #ed0e0c;
+  color: #e9eeed;
+}
+:root[data-theme='fjord'] .daily-card,
+:root[data-theme='fjord'] .stat-card {
+  background: #e9eeed;
+  color: #2c2929;
+  border-color: #ed0e0c;
+}
+:root[data-theme='fjord'] .daily-card h3,
+:root[data-theme='fjord'] .stat-card strong {
+  color: #2c2929;
+}
+:root[data-theme='fjord'] .daily-card p,
+:root[data-theme='fjord'] .stat-card span,
+:root[data-theme='fjord'] .stat-card small {
+  color: #2c2929;
+}
+:root[data-theme='fjord'] .stat-card .stat-icon {
+  background: #ed0e0c;
+  color: #e9eeed;
+}
+
+:root[data-theme='sunset'] {
+  --theme-surface-fff: #060403;
+  --theme-surface-white: #060403;
+  --theme-surface-f5f7f6: #060403;
+  --theme-surface-fbfdfb: #171411;
+  --theme-surface-fcfdfb: #171411;
+  --theme-surface-eaf2ec: #859f89;
+  --theme-surface-eaf0eb: #859f89;
+  --theme-surface-f0f5ef: #859f89;
+  --theme-surface-166650: #859f89;
+  --theme-surface-287d5b: #859f89;
+  --theme-surface-1d705a: #859f89;
+  --theme-surface-165946: #171411;
+  --theme-surface-17674f: #171411;
+  --theme-border-e4eae6: #859f89;
+  --theme-border-e2e8e2: #859f89;
+  --theme-border-e6ebe7: #859f89;
+  --theme-text-white: #dfebc2;
+  --theme-text-fff: #dfebc2;
+  --theme-text-278268: #dfebc2;
+  --theme-text-1e6854: #dfebc2;
+  --theme-text-233f31: #dfebc2;
+  --theme-text-3c5146: #dfebc2;
+  --theme-text-213632: #dfebc2;
+  --theme-text-1f624a: #dfebc2;
+  --theme-text-487c64: #dfebc2;
+  --theme-text-385348: #dfebc2;
+  --theme-text-17674f: #dfebc2;
+  --theme-text-6e7b73: #dfebc2;
+  --theme-text-63746a: #dfebc2;
+  --theme-text-64786a: #dfebc2;
+  --theme-text-6f8070: #dfebc2;
+  --theme-text-6c7c6e: #dfebc2;
+  --theme-text-8b713b: #ee3803;
+  --theme-surface-a24436: #ee3803;
+  --progress-fill: #dfebc2;
+  --progress-track: #859f89;
+}
+:root[data-theme='sunset'] h1,
+:root[data-theme='sunset'] h2,
+:root[data-theme='sunset'] h3 {
+  color: #dfebc2;
+}
+:root[data-theme='sunset'] button.primary {
+  background: #ee3803;
+  border-color: #ee3803;
+  color: #ffffff;
+}
+:root[data-theme='sunset'] .daily-card,
+:root[data-theme='sunset'] .stat-card {
+  background: #dfebc2;
+  color: #060403;
+  border-color: #ee3803;
+}
+:root[data-theme='sunset'] .daily-card h3,
+:root[data-theme='sunset'] .stat-card strong {
+  color: #060403;
+}
+:root[data-theme='sunset'] .daily-card p,
+:root[data-theme='sunset'] .stat-card span,
+:root[data-theme='sunset'] .stat-card small {
+  color: #34352f;
+}
+:root[data-theme='sunset'] .stat-card .stat-icon {
+  background: #859f89;
+  color: #060403;
+}
+
+:root[data-theme='porcelain'] {
+  --theme-surface-fff: #f8fdfb;
+  --theme-surface-white: #f8fdfb;
+  --theme-surface-f5f7f6: #f8fdfb;
+  --theme-surface-fbfdfb: #f8fdfb;
+  --theme-surface-fcfdfb: #f8fdfb;
+  --theme-surface-eaf2ec: #1b2ca9;
+  --theme-surface-eaf0eb: #1b2ca9;
+  --theme-surface-f0f5ef: #1b2ca9;
+  --theme-surface-166650: #1b2ca9;
+  --theme-surface-287d5b: #1b2ca9;
+  --theme-surface-1d705a: #1b2ca9;
+  --theme-surface-165946: #1b2ca9;
+  --theme-surface-17674f: #1b2ca9;
+  --theme-border-e4eae6: #1b2ca9;
+  --theme-border-e2e8e2: #1b2ca9;
+  --theme-border-e6ebe7: #1b2ca9;
+  --theme-text-white: #1b2ca9;
+  --theme-text-fff: #1b2ca9;
+  --theme-text-278268: #1b2ca9;
+  --theme-text-1e6854: #1b2ca9;
+  --theme-text-233f31: #1b2ca9;
+  --theme-text-3c5146: #1b2ca9;
+  --theme-text-213632: #1b2ca9;
+  --theme-text-1f624a: #1b2ca9;
+  --theme-text-487c64: #1b2ca9;
+  --theme-text-385348: #1b2ca9;
+  --theme-text-17674f: #1b2ca9;
+  --theme-text-6e7b73: #35427f;
+  --theme-text-63746a: #35427f;
+  --theme-text-64786a: #35427f;
+  --theme-text-6f8070: #35427f;
+  --theme-text-6c7c6e: #35427f;
+  --theme-text-8b713b: #fb0000;
+  --theme-surface-a24436: #fb0000;
+  --progress-fill: #1b2ca9;
+  --progress-track: #d9def5;
+}
+:root[data-theme='porcelain'] h1,
+:root[data-theme='porcelain'] h2,
+:root[data-theme='porcelain'] h3 {
+  color: #1b2ca9;
+}
+:root[data-theme='porcelain'] button.primary {
+  background: #1b2ca9;
+  border-color: #fb0000;
+  color: #ffffff;
+}
+:root[data-theme='porcelain'] .daily-card,
+:root[data-theme='porcelain'] .stat-card {
+  background: #1b2ca9;
+  color: #ffffff;
+  border-color: #fb0000;
+}
+:root[data-theme='porcelain'] .daily-card h3,
+:root[data-theme='porcelain'] .stat-card strong {
+  color: #ffffff;
+}
+:root[data-theme='porcelain'] .daily-card p,
+:root[data-theme='porcelain'] .stat-card span,
+:root[data-theme='porcelain'] .stat-card small {
+  color: #f8fdfb;
+}
+:root[data-theme='porcelain'] .stat-card .stat-icon {
+  background: #fb0000;
+  color: #ffffff;
+}

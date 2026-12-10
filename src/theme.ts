@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 const KEY = 'polyglot.theme'
-export type Theme = 'light' | 'sunset' | 'blue' | 'black' | 'cyberpunk' | 'fjord'
+export type Theme = 'light' | 'sunset' | 'blue' | 'black' | 'cyberpunk' | 'fjord' | 'porcelain'
 export function readTheme(): Theme {
   try {
     const saved = localStorage.getItem(KEY)
@@ -11,7 +11,8 @@ export function readTheme(): Theme {
       saved === 'blue' ||
       saved === 'black' ||
       saved === 'cyberpunk' ||
-      saved === 'fjord'
+      saved === 'fjord' ||
+      saved === 'porcelain'
     )
       return saved
     if (saved === 'dark') return 'sunset'
@@ -24,7 +25,7 @@ export function readTheme(): Theme {
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme
   document.documentElement.style.colorScheme =
-    theme === 'light' || theme === 'blue' ? 'light' : 'dark'
+    theme === 'light' || theme === 'blue' || theme === 'porcelain' ? 'light' : 'dark'
 }
 export function useTheme() {
   const [theme, setTheme] = useState(readTheme)

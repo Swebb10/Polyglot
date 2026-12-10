@@ -405,16 +405,17 @@ export default function App() {
                 onChange={(event) =>
                   chooseTheme(
                     event.target.value as
-                      'light' | 'sunset' | 'blue' | 'black' | 'cyberpunk' | 'fjord',
+                      'light' | 'sunset' | 'blue' | 'black' | 'cyberpunk' | 'fjord' | 'porcelain',
                   )
                 }
               >
                 <option value="light">Claro original</option>
-                <option value="sunset">Grafito cálido</option>
+                <option value="sunset">Noche cítrica</option>
                 <option value="blue">Blanco y azul</option>
                 <option value="black">Negro</option>
                 <option value="cyberpunk">Cyberpunk</option>
-                <option value="fjord">Violeta y lima</option>
+                <option value="fjord">Carbón y rojo</option>
+                <option value="porcelain">Porcelana azul y rojo</option>
               </select>
             </label>
             <span className="streak">
