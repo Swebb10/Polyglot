@@ -1444,6 +1444,11 @@
 :root[data-theme='sunset'] .language-item.active small,
 :root[data-theme='sunset'] .language-item.active .language-dot {
   color: #060403;
+}
+:root[data-theme='sunset'] .language-item.active small {
+  background: transparent;
+}
+:root[data-theme='sunset'] .language-item.active .language-dot {
   background: #060403;
 }
 :root[data-theme='sunset'] .brand-icon,
