@@ -1478,3 +1478,13 @@
   --progress-fill: #ee3803;
   --progress-track: #859f89;
 }
+:root[data-theme='sunset'] .goal-ring strong,
+:root[data-theme='sunset'] .goal-ring strong span,
+:root[data-theme='sunset'] .goal-ring small {
+  color: #dfebc2;
+}
+:root[data-theme='fjord'] .goal-ring strong,
+:root[data-theme='fjord'] .goal-ring strong span,
+:root[data-theme='fjord'] .goal-ring small {
+  color: #e9eeed;
+}
