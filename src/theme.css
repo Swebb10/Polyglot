@@ -356,6 +356,25 @@
   --progress-fill: #77d1b0;
   --progress-track: #304a3d;
 }
+:root[data-theme='dark'] .daily-card,
+:root[data-theme='dark'] .stat-card {
+  background: #f4f6f5;
+  color: #17251f;
+  border-color: #d5dfd9;
+}
+:root[data-theme='dark'] .daily-card h3,
+:root[data-theme='dark'] .stat-card strong {
+  color: #17251f;
+}
+:root[data-theme='dark'] .daily-card p,
+:root[data-theme='dark'] .stat-card span,
+:root[data-theme='dark'] .stat-card small {
+  color: #4c5b53;
+}
+:root[data-theme='dark'] .stat-card .stat-icon {
+  background: #e6eee9;
+  color: #17674f;
+}
 
 :root[data-theme='blue'] {
   --theme-surface-fff: #ffffff;
@@ -852,9 +871,17 @@
   --theme-text-65776c: #a9bed1;
   --theme-surface-f0f5ef: #07172a;
   --theme-surface-eaf1fa: #07172a;
-  --progress-fill: #0a1c30;
-  --progress-track: #07172a;
-  --theme-text-278268: #ff3db8;
+  --progress-fill: #00fff7;
+  --progress-track: #182247;
+  --theme-surface-fff: #000219;
+  --theme-surface-f5f7f6: #000219;
+  --theme-surface-white: #000219;
+  --theme-surface-fcfdfb: #000219;
+  --theme-surface-fbfdfb: #000219;
+  --theme-surface-eaf2ec: #111635;
+  --theme-surface-eaf0eb: #111635;
+  --theme-surface-f0f5ef: #111635;
+  --theme-text-278268: #ff05ff;
   --theme-text-1e6854: #00d9ff;
   --theme-text-233f31: #00d9ff;
   --theme-text-213632: #00d9ff;
@@ -863,4 +890,29 @@
   --theme-surface-1d705a: #102b46;
   --progress-fill: #00d9ff;
   --progress-track: #16304a;
+}
+
+:root[data-theme='cyberpunk'] h1,
+:root[data-theme='cyberpunk'] .daily-card h3,
+:root[data-theme='cyberpunk'] .stat-card strong {
+  color: #00ff53;
+}
+:root[data-theme='cyberpunk'] h2,
+:root[data-theme='cyberpunk'] h3 {
+  color: #00fff7;
+}
+:root[data-theme='cyberpunk'] a {
+  color: #ff05ff;
+}
+:root[data-theme='cyberpunk'] button.primary {
+  background: #8100d1;
+  border-color: #ff05ff;
+  color: #fff;
+}
+:root[data-theme='cyberpunk'] button:focus-visible,
+:root[data-theme='cyberpunk'] select:focus-visible,
+:root[data-theme='cyberpunk'] input:focus-visible,
+:root[data-theme='cyberpunk'] textarea:focus-visible {
+  outline: 2px solid #00fff7;
+  outline-offset: 2px;
 }
