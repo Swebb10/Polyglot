@@ -1436,3 +1436,40 @@
 :root[data-theme='porcelain'] .footer-save svg {
   color: #fb0000;
 }
+:root[data-theme='sunset'] .nav-item.selected,
+:root[data-theme='sunset'] .language-item.active {
+  background: #ee3803;
+  color: #060403;
+}
+:root[data-theme='sunset'] .language-item.active small,
+:root[data-theme='sunset'] .language-item.active .language-dot {
+  color: #060403;
+  background: #060403;
+}
+:root[data-theme='sunset'] .brand-icon,
+:root[data-theme='sunset'] .hero-pill,
+:root[data-theme='sunset'] .hero-bottom > button.primary,
+:root[data-theme='sunset'] .stat-card .stat-icon {
+  background: #ee3803;
+  border-color: #ee3803;
+  color: #ffffff;
+}
+:root[data-theme='sunset'] .topic,
+:root[data-theme='sunset'] .status,
+:root[data-theme='sunset'] .icon-button:hover {
+  background: #ee3803;
+  color: #ffffff;
+}
+:root[data-theme='sunset'] .icon-button,
+:root[data-theme='sunset'] .text-button,
+:root[data-theme='sunset'] .section-heading > div > p,
+:root[data-theme='sunset'] .preview-footer,
+:root[data-theme='sunset'] .result-count,
+:root[data-theme='sunset'] .library-card-side small,
+:root[data-theme='sunset'] .footer-save svg {
+  color: #ee3803;
+}
+:root[data-theme='sunset'] .goal-ring {
+  --progress-fill: #ee3803;
+  --progress-track: #859f89;
+}
