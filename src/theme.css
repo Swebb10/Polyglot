@@ -1488,3 +1488,44 @@
 :root[data-theme='fjord'] .goal-ring small {
   color: #e9eeed;
 }
+
+/* Cyberpunk: lime carries the structure; pink stays as a restrained accent. */
+:root[data-theme='cyberpunk'] {
+  --theme-border-e4eae6: #00ff53;
+  --theme-border-edf0ec: #00ff53;
+  --theme-border-e6ebe7: #00ff53;
+  --theme-border-dce4de: #00ff53;
+  --theme-border-ffffff25: #00ff53;
+  --theme-border-e2e8e2: #00ff53;
+  --theme-border-e1e7e1: #00ff53;
+  --theme-border-edf0eb: #00ff53;
+  --theme-border-e5eae2: #00ff53;
+  --theme-border-dfe6e0: #00ff53;
+  --theme-border-e0e7df: #00ff53;
+  --theme-border-e1e7de: #00ff53;
+  --theme-border-edf1e9: #00ff53;
+  --theme-border-dfe8db: #00ff53;
+  --theme-border-dbe3d6: #00ff53;
+  --theme-border-dfe8d6: #00ff53;
+  --theme-border-dce5d5: #00ff53;
+  --theme-border-277655: #00ff53;
+  --theme-border-e0e7da: #00ff53;
+  --theme-border-deb88e: #00ff53;
+  --theme-border-dbe4d6: #00ff53;
+  --theme-border-d8e1d0: #00ff53;
+  --theme-border-e0e7dc: #00ff53;
+  --theme-border-dce6df: #00ff53;
+  --theme-border-dde7df: #00ff53;
+  --theme-border-b6c9bc: #00ff53;
+  --theme-border-237153: #00ff53;
+  --theme-border-ce9b32: #00ff53;
+  --theme-border-25806d: #00ff53;
+  --theme-border-287355: #00ff53;
+  --theme-border-dce7df: #00ff53;
+}
+:root[data-theme='cyberpunk'] .daily-card h3 {
+  color: #ff05ff;
+}
+:root[data-theme='cyberpunk'] button.primary {
+  border-color: #00ff53;
+}
